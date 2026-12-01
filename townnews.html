@@ -1,898 +1,780 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
->
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Jwaneng | Town News</title>
 
-<link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet"
->
-
-<link
-    rel="manifest"
-    href="manifest.json"
->
-
-<meta
-    name="theme-color"
-    content="#001f3f"
->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#001f3f">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-
 <style>
+:root {
+    --navy: #001f3f;
+    --blue: #003566;
+    --light-blue: #4fc3f7;
+    --background: #f4f6fb;
+    --text: #222;
+    --muted: #777;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+body.drawer-open {
+    overflow: hidden;
+}
 
 /* =====================================================
-   GLOBAL
+   TOP NAVIGATION
 ===================================================== */
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+.navbar {
+    height: 72px;
+    background: var(--navy);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0,0,0,.15);
 }
 
-html{
-    scroll-behavior:smooth;
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 17px;
 }
 
-body{
-
-    font-family:'Poppins',sans-serif;
-
-    background:#f4f6fb;
-
-    color:#222;
-
-    padding-bottom:75px;
-
+.menu-btn {
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 9px;
+    background: transparent;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .2s;
 }
 
+.menu-btn:hover {
+    background: rgba(255,255,255,.12);
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+    line-height: 1.1;
+}
+
+.logo span {
+    color: var(--light-blue);
+}
+
+.logo-subtitle {
+    color: rgba(255,255,255,.7);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+.nav-location {
+    color: rgba(255,255,255,.85);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
 
 /* =====================================================
-   NAVBAR
+   SIDEBAR
 ===================================================== */
 
-.navbar{
-
-    background:#001f3f;
-
-    padding:15px 7%;
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    position:sticky;
-
-    top:0;
-
-    z-index:1000;
-
-    box-shadow:
-        0 3px 15px rgba(0,0,0,.15);
-
+.drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 320px;
+    max-width: 88%;
+    height: 100%;
+    background: #fff;
+    z-index: 2001;
+    transform: translateX(-105%);
+    transition: transform .3s ease;
+    overflow-y: auto;
+    box-shadow: 8px 0 30px rgba(0,0,0,.15);
 }
 
-.logo{
-
-    color:white;
-
-    font-size:26px;
-
-    font-weight:700;
-
-    letter-spacing:-.5px;
-
+.drawer.open {
+    transform: translateX(0);
 }
 
-.logo span{
-
-    color:#4fc3f7;
-
+.drawer-header {
+    background: var(--navy);
+    padding: 25px 22px 23px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
 }
 
+.drawer-logo {
+    color: white;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.drawer-logo span {
+    color: var(--light-blue);
+}
+
+.drawer-subtitle {
+    color: rgba(255,255,255,.7);
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    margin-top: 4px;
+}
+
+.drawer-close {
+    color: white;
+    background: rgba(255,255,255,.12);
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.drawer-content {
+    padding: 18px 14px 28px;
+}
+
+.drawer-section {
+    margin-bottom: 22px;
+}
+
+.drawer-label {
+    color: #9aa5b1;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 0 12px;
+    margin-bottom: 8px;
+}
+
+.drawer-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 11px 13px;
+    border-radius: 9px;
+    color: #455468;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: .2s;
+    margin-bottom: 3px;
+}
+
+.drawer-link:hover {
+    background: #f0f6fc;
+    color: var(--navy);
+}
+
+.drawer-link.active {
+    background: #e9f5ff;
+    color: #0067a3;
+    font-weight: 600;
+    border-left: 3px solid var(--light-blue);
+}
+
+.drawer-icon {
+    width: 22px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.drawer-footer {
+    border-top: 1px solid #eee;
+    padding: 17px 22px;
+    color: #929ba7;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.48);
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.drawer-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
 
 /* =====================================================
-   NAV BUTTON
+   PAGE HEADER
 ===================================================== */
 
-.nav-home{
-
-    color:white;
-
-    text-decoration:none;
-
-    font-size:14px;
-
-    padding:8px 15px;
-
-    border:1px solid rgba(255,255,255,.25);
-
-    border-radius:20px;
-
-    transition:.2s;
-
+.news-header {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: white;
+    padding: 45px 7% 50px;
+    text-align: center;
 }
 
-.nav-home:hover{
-
-    background:#4fc3f7;
-
-    color:#001f3f;
-
+.news-header h1 {
+    font-size: 38px;
+    margin-bottom: 8px;
 }
 
+.news-header p {
+    max-width: 700px;
+    margin: auto;
+    opacity: .9;
+    font-size: 15px;
+    line-height: 1.7;
+}
 
 /* =====================================================
-   HEADER
+   MAIN CONTENT
 ===================================================== */
 
-.news-header{
-
-    background:
-        linear-gradient(
-            135deg,
-            #001f3f,
-            #003566
-        );
-
-    color:white;
-
-    padding:45px 7% 50px;
-
-    text-align:center;
-
+.news-container {
+    max-width: 1150px;
+    margin: 30px auto 60px;
+    padding: 0 18px;
 }
-
-.news-header h1{
-
-    font-size:38px;
-
-    margin-bottom:8px;
-
-}
-
-.news-header p{
-
-    max-width:700px;
-
-    margin:auto;
-
-    opacity:.9;
-
-    font-size:15px;
-
-}
-
 
 /* =====================================================
-   MAIN
+   SEARCH AND FILTERS
 ===================================================== */
 
-.news-container{
-
-    max-width:1150px;
-
-    margin:30px auto;
-
-    padding:0 18px;
-
+.news-controls {
+    background: white;
+    padding: 18px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.06);
+    margin-bottom: 25px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
 }
 
+.search-box {
+    flex: 1;
+    min-width: 220px;
+}
+
+.search-box input,
+.category-filter select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+.search-box input:focus,
+.category-filter select:focus {
+    border-color: var(--light-blue);
+}
+
+.category-filter {
+    min-width: 180px;
+}
 
 /* =====================================================
-   SEARCH / FILTER BAR
+   SECTION HEADING
 ===================================================== */
 
-.news-controls{
-
-    background:white;
-
-    padding:18px;
-
-    border-radius:15px;
-
-    box-shadow:
-        0 5px 20px rgba(0,0,0,.06);
-
-    margin-bottom:25px;
-
-    display:flex;
-
-    gap:12px;
-
-    flex-wrap:wrap;
-
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    gap: 10px;
 }
 
-.search-box{
-
-    flex:1;
-
-    min-width:220px;
-
+.section-heading h2 {
+    color: var(--navy);
+    font-size: 22px;
 }
 
-.search-box input{
-
-    width:100%;
-
-    padding:12px 15px;
-
-    border:1px solid #ddd;
-
-    border-radius:9px;
-
-    font-family:inherit;
-
-    font-size:14px;
-
-    outline:none;
-
+.news-count {
+    color: var(--muted);
+    font-size: 13px;
 }
-
-.search-box input:focus{
-
-    border-color:#4fc3f7;
-
-}
-
-
-.category-filter{
-
-    min-width:180px;
-
-}
-
-.category-filter select{
-
-    width:100%;
-
-    padding:12px 15px;
-
-    border:1px solid #ddd;
-
-    border-radius:9px;
-
-    font-family:inherit;
-
-    font-size:14px;
-
-    background:white;
-
-    outline:none;
-
-}
-
-
-/* =====================================================
-   SECTION TITLE
-===================================================== */
-
-.section-heading{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    margin-bottom:18px;
-
-}
-
-.section-heading h2{
-
-    color:#001f3f;
-
-    font-size:22px;
-
-}
-
-.news-count{
-
-    color:#777;
-
-    font-size:13px;
-
-}
-
 
 /* =====================================================
    NEWS GRID
 ===================================================== */
 
-.news-grid{
-
-    display:grid;
-
-    grid-template-columns:
-        repeat(
-            auto-fit,
-            minmax(280px,1fr)
-        );
-
-    gap:22px;
-
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
 }
 
+.news-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 22px rgba(0,0,0,.07);
+    transition: transform .2s, box-shadow .2s;
+    cursor: pointer;
+    outline: none;
+}
+
+.news-card:hover,
+.news-card:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+
+.news-image {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+    background: #e9eef5;
+}
+
+.news-image-placeholder {
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--navy), #174a8b);
+    color: white;
+    font-size: 42px;
+}
+
+.news-card-content {
+    padding: 20px;
+}
+
+.news-category,
+.article-category {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: #eef6ff;
+    color: #1a4d8f;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.news-card h3 {
+    color: var(--navy);
+    font-size: 19px;
+    line-height: 1.4;
+    margin-bottom: 9px;
+}
+
+.news-summary {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 14px;
+}
+
+.news-meta {
+    color: #888;
+    font-size: 11px;
+    border-top: 1px solid #eee;
+    padding-top: 12px;
+}
+
+.read-button {
+    display: inline-block;
+    margin-top: 14px;
+    color: #0067a3;
+    font-size: 13px;
+    font-weight: 600;
+}
 
 /* =====================================================
-   NEWS CARD
+   LOADING / EMPTY / ERROR STATES
 ===================================================== */
 
-.news-card{
-
-    background:white;
-
-    border-radius:16px;
-
-    overflow:hidden;
-
-    box-shadow:
-        0 6px 22px rgba(0,0,0,.07);
-
-    transition:
-        transform .2s,
-        box-shadow .2s;
-
-    cursor:pointer;
-
+.message {
+    background: white;
+    padding: 45px 25px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,.06);
+    grid-column: 1 / -1;
 }
 
-.news-card:hover{
-
-    transform:translateY(-4px);
-
-    box-shadow:
-        0 12px 30px rgba(0,0,0,.12);
-
+.message-icon {
+    font-size: 45px;
+    margin-bottom: 12px;
 }
 
-
-/* =====================================================
-   CARD IMAGE
-===================================================== */
-
-.news-image{
-
-    width:100%;
-
-    height:210px;
-
-    object-fit:cover;
-
-    display:block;
-
+.message h2 {
+    color: var(--navy);
+    margin-bottom: 8px;
+    font-size: 20px;
 }
 
-.news-image-placeholder{
-
-    height:210px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    background:
-        linear-gradient(
-            135deg,
-            #001f3f,
-            #174a8b
-        );
-
-    color:white;
-
-    font-size:42px;
-
+.message p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.7;
 }
-
-
-/* =====================================================
-   CARD CONTENT
-===================================================== */
-
-.news-card-content{
-
-    padding:20px;
-
-}
-
-.news-category{
-
-    display:inline-block;
-
-    padding:5px 11px;
-
-    border-radius:20px;
-
-    background:#eef6ff;
-
-    color:#1a4d8f;
-
-    font-size:11px;
-
-    font-weight:600;
-
-    margin-bottom:10px;
-
-}
-
-.news-card h3{
-
-    color:#001f3f;
-
-    font-size:19px;
-
-    line-height:1.35;
-
-    margin-bottom:9px;
-
-}
-
-.news-summary{
-
-    color:#666;
-
-    font-size:13px;
-
-    line-height:1.65;
-
-    margin-bottom:14px;
-
-}
-
-.news-meta{
-
-    color:#888;
-
-    font-size:11px;
-
-    border-top:1px solid #eee;
-
-    padding-top:12px;
-
-}
-
-
-/* =====================================================
-   READ BUTTON
-===================================================== */
-
-.read-button{
-
-    display:inline-block;
-
-    margin-top:14px;
-
-    color:#0067a3;
-
-    font-size:13px;
-
-    font-weight:600;
-
-}
-
-
-/* =====================================================
-   EMPTY / LOADING
-===================================================== */
-
-.message{
-
-    background:white;
-
-    padding:45px 25px;
-
-    border-radius:16px;
-
-    text-align:center;
-
-    box-shadow:
-        0 6px 20px rgba(0,0,0,.06);
-
-    grid-column:1/-1;
-
-}
-
-.message-icon{
-
-    font-size:45px;
-
-    margin-bottom:12px;
-
-}
-
-.message h2{
-
-    color:#001f3f;
-
-    margin-bottom:8px;
-
-}
-
-.message p{
-
-    color:#777;
-
-    font-size:14px;
-
-}
-
 
 /* =====================================================
    ARTICLE READER
 ===================================================== */
 
-.article-reader{
-
-    display:none;
-
-    background:white;
-
-    border-radius:18px;
-
-    overflow:hidden;
-
-    box-shadow:
-        0 8px 30px rgba(0,0,0,.08);
-
+.article-reader {
+    display: none;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,.08);
+    max-width: 900px;
+    margin: 0 auto;
 }
 
-
-/* =====================================================
-   ARTICLE HERO
-===================================================== */
-
-.article-gallery{
-
-    display:flex;
-
-    overflow-x:auto;
-
-    scroll-snap-type:x mandatory;
-
+.article-gallery {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    background: #e9eef5;
 }
 
-.article-gallery img{
-
-    width:100%;
-
-    height:430px;
-
-    flex:0 0 100%;
-
-    object-fit:cover;
-
-    scroll-snap-align:start;
-
-    cursor:pointer;
-
+.article-gallery img {
+    width: 100%;
+    height: 430px;
+    flex: 0 0 100%;
+    object-fit: cover;
+    scroll-snap-align: start;
+    cursor: zoom-in;
 }
 
-
-/* =====================================================
-   ARTICLE CONTENT
-===================================================== */
-
-.article-content{
-
-    padding:30px;
-
+.article-content {
+    padding: 30px;
 }
 
-.article-category{
-
-    display:inline-block;
-
-    font-size:12px;
-
-    padding:5px 12px;
-
-    background:#eef6ff;
-
-    color:#1a4d8f;
-
-    border-radius:20px;
-
-    margin-bottom:13px;
-
+.article-title {
+    color: var(--navy);
+    font-size: 34px;
+    line-height: 1.3;
+    margin-bottom: 12px;
 }
 
-.article-title{
-
-    color:#001f3f;
-
-    font-size:34px;
-
-    line-height:1.25;
-
-    margin-bottom:12px;
-
+.article-meta {
+    color: #777;
+    font-size: 13px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 22px;
 }
 
-.article-meta{
-
-    color:#777;
-
-    font-size:13px;
-
-    padding-bottom:18px;
-
-    border-bottom:1px solid #eee;
-
-    margin-bottom:22px;
-
+.article-summary {
+    font-size: 17px;
+    font-weight: 500;
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 22px;
 }
 
-.article-summary{
-
-    font-size:17px;
-
-    font-weight:500;
-
-    color:#444;
-
-    line-height:1.7;
-
-    margin-bottom:22px;
-
+.article-body {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #333;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
-.article-body{
-
-    font-size:16px;
-
-    line-height:1.9;
-
-    color:#333;
-
-    white-space:pre-wrap;
-
+.back-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 10px 18px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
 }
 
-
-/* =====================================================
-   BACK BUTTON
-===================================================== */
-
-.back-button{
-
-    display:inline-block;
-
-    margin-top:30px;
-
-    padding:10px 18px;
-
-    background:#001f3f;
-
-    color:white;
-
-    text-decoration:none;
-
-    border-radius:8px;
-
-    font-size:13px;
-
-    font-weight:500;
-
-    cursor:pointer;
-
-    border:none;
-
+.back-button:hover {
+    background: #174a8b;
 }
-
-.back-button:hover{
-
-    background:#174a8b;
-
-}
-
 
 /* =====================================================
    LIGHTBOX
 ===================================================== */
 
-.lightbox{
-
-    position:fixed;
-
-    inset:0;
-
-    background:rgba(0,0,0,.92);
-
-    display:none;
-
-    justify-content:center;
-
-    align-items:center;
-
-    z-index:9999;
-
-    padding:20px;
-
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.92);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+    padding: 20px;
+    cursor: zoom-out;
 }
 
-.lightbox img{
-
-    max-width:95%;
-
-    max-height:90%;
-
-    border-radius:10px;
-
+.lightbox img {
+    max-width: 95%;
+    max-height: 90%;
+    object-fit: contain;
+    border-radius: 10px;
 }
-
 
 /* =====================================================
-   PWA BAR
+   FOOTER
 ===================================================== */
 
-.pwa-bar{
-
-    position:fixed;
-
-    bottom:0;
-
-    left:0;
-
-    width:100%;
-
-    background:#001f3f;
-
-    display:none;
-
-    justify-content:space-around;
-
-    padding:10px 0;
-
-    border-top:
-        1px solid
-        rgba(79,195,247,.3);
-
-    z-index:10000;
-
+.page-footer {
+    background: var(--navy);
+    color: rgba(255,255,255,.7);
+    text-align: center;
+    padding: 22px 15px;
+    font-size: 11px;
+    line-height: 1.8;
 }
 
-.pwa-bar a{
-
-    color:white;
-
-    text-decoration:none;
-
-    font-size:11px;
-
-    display:flex;
-
-    flex-direction:column;
-
-    align-items:center;
-
+.page-footer strong {
+    color: white;
 }
-
-.pwa-bar span{
-
-    color:#4fc3f7;
-
-    font-size:18px;
-
-}
-
 
 /* =====================================================
    RESPONSIVE
 ===================================================== */
 
-@media(max-width:768px){
-
-    .navbar{
-
-        padding:13px 5%;
-
+@media(max-width:768px) {
+    .navbar {
+        height: 65px;
+        padding: 0 5%;
     }
 
-    .logo{
-
-        font-size:23px;
-
+    .logo {
+        font-size: 22px;
     }
 
-    .news-header{
-
-        padding:35px 5% 40px;
-
+    .nav-location {
+        font-size: 10px;
     }
 
-    .news-header h1{
-
-        font-size:29px;
-
+    .news-header {
+        padding: 35px 5% 40px;
     }
 
-    .news-container{
-
-        padding:0 12px;
-
+    .news-header h1 {
+        font-size: 29px;
     }
 
-    .article-title{
-
-        font-size:25px;
-
+    .news-container {
+        padding: 0 12px;
+        margin-top: 22px;
     }
 
-    .article-content{
-
-        padding:20px;
-
+    .news-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
     }
 
-    .article-gallery img{
-
-        height:260px;
-
+    .article-title {
+        font-size: 25px;
     }
 
+    .article-content {
+        padding: 20px;
+    }
+
+    .article-gallery img {
+        height: 260px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
 }
 
+@media(max-width:420px) {
+    .nav-location {
+        display: none;
+    }
 
-/* =====================================================
-   DESKTOP ARTICLE WIDTH
-===================================================== */
+    .news-controls {
+        padding: 13px;
+    }
 
-.article-reader{
-
-    max-width:900px;
-
-    margin:0 auto;
-
+    .category-filter {
+        width: 100%;
+    }
 }
-
 </style>
-
 </head>
-
 
 <body>
 
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="drawer" id="drawer" aria-label="Main navigation">
+
+    <div class="drawer-header">
+        <div>
+            <div class="drawer-logo">My<span>Jwaneng</span></div>
+            <div class="drawer-subtitle">A Smart Community Platform</div>
+        </div>
+
+        <button class="drawer-close" id="drawerClose" aria-label="Close menu">
+            &times;
+        </button>
+    </div>
+
+    <div class="drawer-content">
+
+        <div class="drawer-section">
+            <div class="drawer-label">TOWN</div>
+
+            <a href="index.html" class="drawer-link">
+                <span class="drawer-icon">🏠</span> Home
+            </a>
+
+            <a href="townnews.html" class="drawer-link active" aria-current="page">
+                <span class="drawer-icon">📰</span> Town News
+            </a>
+
+            <a href="publicnoticeboard.html" class="drawer-link">
+                <span class="drawer-icon">📢</span> Public Notices
+            </a>
+
+            <a href="events.html" class="drawer-link">
+                <span class="drawer-icon">📅</span> Events
+            </a>
+        </div>
+
+        <div class="drawer-section">
+            <div class="drawer-label">OPPORTUNITIES</div>
+
+            <a href="jobs.html" class="drawer-link">
+                <span class="drawer-icon">💼</span> Jobs & Opportunities
+            </a>
+
+            <a href="marketplace.html" class="drawer-link">
+                <span class="drawer-icon">🛒</span> Marketplace
+            </a>
+
+            <a href="businesses.html" class="drawer-link">
+                <span class="drawer-icon">🏪</span> Local Businesses
+            </a>
+        </div>
+
+        <div class="drawer-section">
+            <div class="drawer-label">COMMUNITY</div>
+
+            <a href="townconnect.html" class="drawer-link">
+                <span class="drawer-icon">🤝</span> TownConnect
+            </a>
+
+            <a href="tourism.html" class="drawer-link">
+                <span class="drawer-icon">🌍</span> Tourism
+            </a>
+
+            <a href="safety.html" class="drawer-link">
+                <span class="drawer-icon">🚨</span> Safety & Emergency
+            </a>
+
+            <a href="galaxyfc.html" class="drawer-link">
+                <span class="drawer-icon">⚽</span> Jwaneng Galaxy FC
+            </a>
+        </div>
+
+    </div>
+
+    <div class="drawer-footer">
+        My Jwaneng<br>
+        A MyTown360 community initiative<br>
+        Built by A-eye Group
+    </div>
+
+</aside>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
 
 <!-- =====================================================
-     NAVBAR
+     TOP NAVBAR
 ===================================================== -->
 
 <nav class="navbar">
 
-    <div class="logo">
-        My<span>Jwaneng</span>
+    <div class="nav-left">
+
+        <button
+            class="menu-btn"
+            id="menuBtn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="drawer"
+        >
+            &#9776;
+        </button>
+
+        <div>
+            <div class="logo">My<span>Jwaneng</span></div>
+            <div class="logo-subtitle">A Smart Community Platform</div>
+        </div>
+
     </div>
 
-    <a
-        href="index.html"
-        class="nav-home"
-    >
-        🏠 Home
-    </a>
+    <div class="nav-location">
+        <span>📍</span>
+        <span>Jwaneng, Botswana</span>
+    </div>
 
 </nav>
 
-
 <!-- =====================================================
-     HEADER
+     PAGE HEADER
 ===================================================== -->
 
 <section class="news-header">
@@ -906,188 +788,83 @@ body{
 
 </section>
 
-
 <!-- =====================================================
      MAIN CONTENT
 ===================================================== -->
 
 <main class="news-container">
 
-
-    <!-- =================================================
-         NEWS LIST
-    ================================================= -->
-
     <section id="newsListSection">
-
 
         <div class="news-controls">
 
-
             <div class="search-box">
-
                 <input
                     type="search"
                     id="searchInput"
                     placeholder="Search town news..."
+                    aria-label="Search town news"
                 >
-
             </div>
-
 
             <div class="category-filter">
-
-                <select id="categoryFilter">
-
-                    <option value="">
-                        All categories
-                    </option>
-
+                <select id="categoryFilter" aria-label="Filter by news category">
+                    <option value="">All categories</option>
                 </select>
-
             </div>
-
 
         </div>
 
-
         <div class="section-heading">
 
-            <h2>
-                Latest News
-            </h2>
+            <h2>Latest News</h2>
 
-            <div
-                class="news-count"
-                id="newsCount"
-            >
+            <div class="news-count" id="newsCount">
                 Loading...
             </div>
 
         </div>
 
-
-        <div
-            class="news-grid"
-            id="newsGrid"
-        >
+        <div class="news-grid" id="newsGrid">
 
             <div class="message">
-
-                <div class="message-icon">
-                    📰
-                </div>
-
-                <h2>
-                    Loading Town News
-                </h2>
-
-                <p>
-                    Please wait while we load the latest stories.
-                </p>
-
+                <div class="message-icon">📰</div>
+                <h2>Loading Town News</h2>
+                <p>Please wait while we load the latest stories.</p>
             </div>
 
         </div>
 
     </section>
 
+    <!-- ARTICLE READER -->
 
-    <!-- =================================================
-         ARTICLE READER
-    ================================================= -->
-
-    <section
-        id="articleReader"
-        class="article-reader"
-    >
-
+    <section id="articleReader" class="article-reader">
         <div id="articleReaderContent"></div>
-
     </section>
 
-
 </main>
-
 
 <!-- =====================================================
      LIGHTBOX
 ===================================================== -->
 
-<div
-    class="lightbox"
-    id="lightbox"
-    onclick="closeLightbox()"
->
-
-    <img
-        id="lightboxImg"
-        alt="News image"
-    >
-
+<div class="lightbox" id="lightbox" aria-label="Expanded news image">
+    <img id="lightboxImg" alt="Expanded news image">
 </div>
-
 
 <!-- =====================================================
-     PWA BAR
+     FOOTER
 ===================================================== -->
 
-<div
-    class="pwa-bar"
-    id="pwaBar"
->
-
-    <a href="index.html">
-
-        <span>🏠</span>
-
-        Home
-
-    </a>
-
-
-    <a href="exploremyjwaneng.html">
-
-        <span>🔍</span>
-
-        Explore
-
-    </a>
-
-
-    <a href="jobs.html">
-
-        <span>💼</span>
-
-        Jobs
-
-    </a>
-
-
-    <a href="marketplace.html">
-
-        <span>🛒</span>
-
-        Market
-
-    </a>
-
-
-    <a href="townnews.html">
-
-        <span>📰</span>
-
-        News
-
-    </a>
-
-</div>
-
+<footer class="page-footer">
+    <strong>My Jwaneng</strong> | A Smart Community Platform<br>
+    Built by A-eye Group
+</footer>
 
 <script>
-
 /* =====================================================
-   SUPABASE
+   SUPABASE CONNECTION
 ===================================================== */
 
 const supabaseUrl =
@@ -1096,875 +873,487 @@ const supabaseUrl =
 const supabaseKey =
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp4aWd5b3hpa2Fxd3d6Zm5jY2VqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAwOTY4NDAsImV4cCI6MjA5NTY3Mjg0MH0.P_bXYxIXYkhwi6cfy4fwbkM_s2b9uV9j22BzftWxaAc";
 
-const client =
-    supabase.createClient(
-        supabaseUrl,
-        supabaseKey
-    );
-
+const client = window.supabase.createClient(
+    supabaseUrl,
+    supabaseKey
+);
 
 /* =====================================================
    STATE
 ===================================================== */
 
 let allNews = [];
-
 let filteredNews = [];
-
 let selectedArticle = null;
 
-
 /* =====================================================
-   DOM
+   DOM ELEMENTS
 ===================================================== */
 
-const newsGrid =
-    document.getElementById(
-        "newsGrid"
-    );
-
-const newsCount =
-    document.getElementById(
-        "newsCount"
-    );
-
-const searchInput =
-    document.getElementById(
-        "searchInput"
-    );
-
-const categoryFilter =
-    document.getElementById(
-        "categoryFilter"
-    );
-
-const newsListSection =
-    document.getElementById(
-        "newsListSection"
-    );
-
-const articleReader =
-    document.getElementById(
-        "articleReader"
-    );
-
-const articleReaderContent =
-    document.getElementById(
-        "articleReaderContent"
-    );
-
+const newsGrid = document.getElementById("newsGrid");
+const newsCount = document.getElementById("newsCount");
+const searchInput = document.getElementById("searchInput");
+const categoryFilter = document.getElementById("categoryFilter");
+const newsListSection = document.getElementById("newsListSection");
+const articleReader = document.getElementById("articleReader");
+const articleReaderContent = document.getElementById("articleReaderContent");
 
 /* =====================================================
-   ESCAPE HTML
+   SIDEBAR CONTROLS
 ===================================================== */
 
-function escapeHtml(value){
+const drawer = document.getElementById("drawer");
+const drawerOverlay = document.getElementById("drawerOverlay");
+const menuBtn = document.getElementById("menuBtn");
+const drawerClose = document.getElementById("drawerClose");
 
-    if(
-        value === null ||
-        value === undefined
-    ){
+function openDrawer() {
+    drawer.classList.add("open");
+    drawerOverlay.classList.add("show");
+    document.body.classList.add("drawer-open");
+    menuBtn.setAttribute("aria-expanded", "true");
+}
 
-        return "";
+function closeDrawer() {
+    drawer.classList.remove("open");
+    drawerOverlay.classList.remove("show");
+    document.body.classList.remove("drawer-open");
+    menuBtn.setAttribute("aria-expanded", "false");
+}
 
-    }
+menuBtn.addEventListener("click", openDrawer);
+drawerClose.addEventListener("click", closeDrawer);
+drawerOverlay.addEventListener("click", closeDrawer);
+
+drawer.querySelectorAll(".drawer-link").forEach(link => {
+    link.addEventListener("click", closeDrawer);
+});
+
+/* =====================================================
+   HTML ESCAPING
+===================================================== */
+
+function escapeHtml(value) {
+    if (value === null || value === undefined) return "";
 
     return String(value)
-
-        .replace(
-            /&/g,
-            "&amp;"
-        )
-
-        .replace(
-            /</g,
-            "&lt;"
-        )
-
-        .replace(
-            />/g,
-            "&gt;"
-        )
-
-        .replace(
-            /"/g,
-            "&quot;"
-        )
-
-        .replace(
-            /'/g,
-            "&#039;"
-        );
-
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
 }
-
 
 /* =====================================================
-   ESCAPE ATTRIBUTE
+   SAFE IMAGE URL
 ===================================================== */
 
-function escapeAttribute(value){
+function safeImageUrl(value) {
+    if (typeof value !== "string") return "";
 
-    return escapeHtml(value);
+    try {
+        const url = new URL(value, window.location.origin);
 
+        if (url.protocol === "https:" || url.protocol === "http:") {
+            return url.href;
+        }
+    } catch (error) {
+        return "";
+    }
+
+    return "";
 }
-
 
 /* =====================================================
    FORMAT DATE
 ===================================================== */
 
-function formatDate(date){
+function formatDate(date) {
+    if (!date) return "";
 
-    if(!date){
+    const parsed = new Date(date);
 
-        return "";
+    if (Number.isNaN(parsed.getTime())) return "";
 
-    }
-
-    const parsed =
-        new Date(date);
-
-    if(
-        Number.isNaN(
-            parsed.getTime()
-        )
-    ){
-
-        return "";
-
-    }
-
-    return parsed.toLocaleDateString(
-        "en-BW",
-        {
-            year:"numeric",
-            month:"long",
-            day:"numeric"
-        }
-    );
-
+    return parsed.toLocaleDateString("en-BW", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    });
 }
-
 
 /* =====================================================
    GET ARTICLE IMAGES
 ===================================================== */
 
-function getImages(article){
-
-    if(
-        Array.isArray(article.images) &&
-        article.images.length
-    ){
-
+function getImages(article) {
+    if (Array.isArray(article.images) && article.images.length) {
         return article.images
-            .filter(
-                image =>
-                    typeof image === "string" &&
-                    image.trim() !== ""
-            );
-
+            .map(safeImageUrl)
+            .filter(Boolean);
     }
 
-    if(
-        article.image_url &&
-        typeof article.image_url === "string"
-    ){
-
-        return [
-            article.image_url
-        ];
-
+    if (article.image_url) {
+        const image = safeImageUrl(article.image_url);
+        return image ? [image] : [];
     }
 
     return [];
-
 }
-
 
 /* =====================================================
-   CREATE CATEGORIES
+   POPULATE CATEGORIES
 ===================================================== */
 
-function populateCategories(){
-
-    const categories =
-        [
-            ...new Set(
-                allNews
-                    .map(
-                        article =>
-                            article.category
-                    )
-                    .filter(Boolean)
-            )
-        ]
-        .sort();
+function populateCategories() {
+    const categories = [
+        ...new Set(
+            allNews
+                .map(article => article.category)
+                .filter(Boolean)
+        )
+    ].sort();
 
     categoryFilter.innerHTML = `
-
-        <option value="">
-            All categories
-        </option>
-
-        ${
-            categories
-                .map(
-                    category => `
-
-                        <option
-                            value="${escapeAttribute(category)}"
-                        >
-                            ${escapeHtml(category)}
-                        </option>
-
-                    `
-                )
-                .join("")
-        }
-
+        <option value="">All categories</option>
+        ${categories.map(category => `
+            <option value="${escapeHtml(category)}">
+                ${escapeHtml(category)}
+            </option>
+        `).join("")}
     `;
-
 }
-
 
 /* =====================================================
    RENDER NEWS
 ===================================================== */
 
-function renderNews(){
+function renderNews() {
+    const search = searchInput.value.trim().toLowerCase();
+    const category = categoryFilter.value;
 
-    const search =
-        searchInput.value
-            .trim()
-            .toLowerCase();
+    filteredNews = allNews.filter(article => {
+        const title = String(article.title || "").toLowerCase();
+        const summary = String(article.summary || "").toLowerCase();
+        const content = String(article.content || "").toLowerCase();
+        const articleCategory = String(article.category || "");
 
-    const category =
-        categoryFilter.value;
+        const matchesSearch =
+            !search ||
+            title.includes(search) ||
+            summary.includes(search) ||
+            content.includes(search);
 
+        const matchesCategory =
+            !category || articleCategory === category;
 
-    filteredNews =
-        allNews.filter(
-            article => {
-
-                const title =
-                    String(
-                        article.title || ""
-                    ).toLowerCase();
-
-                const summary =
-                    String(
-                        article.summary || ""
-                    ).toLowerCase();
-
-                const content =
-                    String(
-                        article.content || ""
-                    ).toLowerCase();
-
-                const articleCategory =
-                    String(
-                        article.category || ""
-                    );
-
-
-                const matchesSearch =
-                    !search ||
-                    title.includes(search) ||
-                    summary.includes(search) ||
-                    content.includes(search);
-
-
-                const matchesCategory =
-                    !category ||
-                    articleCategory === category;
-
-
-                return (
-                    matchesSearch &&
-                    matchesCategory
-                );
-
-            }
-        );
-
+        return matchesSearch && matchesCategory;
+    });
 
     newsCount.textContent =
-        `${filteredNews.length} ${
-            filteredNews.length === 1
-                ? "story"
-                : "stories"
-        }`;
+        `${filteredNews.length} ${filteredNews.length === 1 ? "story" : "stories"}`;
 
-
-    if(!filteredNews.length){
-
+    if (!filteredNews.length) {
         newsGrid.innerHTML = `
-
             <div class="message">
-
-                <div class="message-icon">
-                    🔎
-                </div>
-
-                <h2>
-                    No news found
-                </h2>
-
-                <p>
-                    Try another search or category.
-                </p>
-
+                <div class="message-icon">🔎</div>
+                <h2>No news found</h2>
+                <p>Try another search or category.</p>
             </div>
-
         `;
-
         return;
-
     }
 
-
-    newsGrid.innerHTML =
-        filteredNews
-            .map(
-                article =>
-                    createNewsCard(article)
-            )
-            .join("");
-
+    newsGrid.innerHTML = filteredNews
+        .map(article => createNewsCard(article))
+        .join("");
 }
-
 
 /* =====================================================
    CREATE NEWS CARD
 ===================================================== */
 
-function createNewsCard(article){
-
-    const images =
-        getImages(article);
-
-    const image =
-        images.length
-            ? `
-
-                <img
-                    class="news-image"
-                    src="${escapeAttribute(images[0])}"
-                    alt="${escapeAttribute(
-                        article.title ||
-                        "Town news"
-                    )}"
-                    loading="lazy"
-                >
-
-              `
-            : `
-
-                <div class="news-image-placeholder">
-                    📰
-                </div>
-
-              `;
-
+function createNewsCard(article) {
+    const images = getImages(article);
+    const image = images.length
+        ? `
+            <img
+                class="news-image"
+                src="${escapeHtml(images[0])}"
+                alt="${escapeHtml(article.title || "Town news")}"
+                loading="lazy"
+            >
+        `
+        : `
+            <div class="news-image-placeholder">📰</div>
+        `;
 
     const summary =
         article.summary ||
         article.content ||
         "Read the latest update from My Jwaneng.";
 
-
     const shortenedSummary =
         String(summary).length > 150
-            ? String(summary).substring(0,150) + "..."
+            ? String(summary).substring(0, 150) + "..."
             : String(summary);
 
-
     return `
-
         <article
             class="news-card"
-            onclick="openArticle('${escapeAttribute(
-                article.id
-            )}')"
+            data-article-id="${escapeHtml(article.id)}"
+            tabindex="0"
+            role="button"
+            aria-label="Read ${escapeHtml(article.title || "news story")}"
         >
 
             ${image}
 
-
             <div class="news-card-content">
 
+                ${article.category ? `
+                    <div class="news-category">
+                        ${escapeHtml(article.category)}
+                    </div>
+                ` : ""}
 
-                ${
-                    article.category
-                    ? `
-
-                        <div class="news-category">
-
-                            ${escapeHtml(
-                                article.category
-                            )}
-
-                        </div>
-
-                      `
-                    : ""
-                }
-
-
-                <h3>
-
-                    ${escapeHtml(
-                        article.title ||
-                        "Untitled story"
-                    )}
-
-                </h3>
-
+                <h3>${escapeHtml(article.title || "Untitled story")}</h3>
 
                 <div class="news-summary">
-
-                    ${escapeHtml(
-                        shortenedSummary
-                    )}
-
+                    ${escapeHtml(shortenedSummary)}
                 </div>
-
 
                 <div class="news-meta">
-
-                    ${formatDate(
-                        article.created_at
-                    )}
-
-                    ${
-                        article.author
-                        ? ` • ${escapeHtml(
-                            article.author
-                        )}`
-                        : ""
-                    }
-
+                    ${formatDate(article.created_at)}
+                    ${article.author ? ` • ${escapeHtml(article.author)}` : ""}
                 </div>
 
-
-                <div class="read-button">
-
-                    Read story →
-
-                </div>
-
+                <div class="read-button">Read story →</div>
 
             </div>
 
         </article>
-
     `;
-
 }
-
 
 /* =====================================================
    OPEN ARTICLE
 ===================================================== */
 
-function openArticle(articleId){
+function openArticle(articleId) {
+    const article = allNews.find(
+        item => String(item.id) === String(articleId)
+    );
 
-    const article =
-        allNews.find(
-            item =>
-                String(item.id) ===
-                String(articleId)
-        );
+    if (!article) return;
 
+    selectedArticle = article;
 
-    if(!article){
+    const images = getImages(article);
 
-        return;
-
-    }
-
-
-    selectedArticle =
-        article;
-
-
-    const images =
-        getImages(article);
-
-
-    const gallery =
-        images.length
-            ? `
-
-                <div class="article-gallery">
-
-                    ${
-                        images
-                            .map(
-                                image => `
-
-                                    <img
-                                        src="${escapeAttribute(image)}"
-                                        alt="${escapeAttribute(
-                                            article.title ||
-                                            "News image"
-                                        )}"
-                                        onclick="openLightbox('${escapeAttribute(image)}')"
-                                    >
-
-                                `
-                            )
-                            .join("")
-                    }
-
-                </div>
-
-              `
-            : "";
-
+    const gallery = images.length
+        ? `
+            <div class="article-gallery">
+                ${images.map(image => `
+                    <img
+                        src="${escapeHtml(image)}"
+                        alt="${escapeHtml(article.title || "News image")}"
+                        data-lightbox-src="${escapeHtml(image)}"
+                    >
+                `).join("")}
+            </div>
+        `
+        : "";
 
     articleReaderContent.innerHTML = `
-
         ${gallery}
-
 
         <div class="article-content">
 
-
-            ${
-                article.category
-                ? `
-
-                    <div class="article-category">
-
-                        ${escapeHtml(
-                            article.category
-                        )}
-
-                    </div>
-
-                  `
-                : ""
-            }
-
+            ${article.category ? `
+                <div class="article-category">
+                    ${escapeHtml(article.category)}
+                </div>
+            ` : ""}
 
             <h1 class="article-title">
-
-                ${escapeHtml(
-                    article.title ||
-                    "Untitled article"
-                )}
-
+                ${escapeHtml(article.title || "Untitled article")}
             </h1>
 
-
             <div class="article-meta">
-
-                ${formatDate(
-                    article.created_at
-                )}
-
-                ${
-                    article.author
-                    ? ` • ${escapeHtml(
-                        article.author
-                    )}`
-                    : ""
-                }
-
+                ${formatDate(article.created_at)}
+                ${article.author ? ` • ${escapeHtml(article.author)}` : ""}
             </div>
 
-
-            ${
-                article.summary
-                ? `
-
-                    <div class="article-summary">
-
-                        ${escapeHtml(
-                            article.summary
-                        )}
-
-                    </div>
-
-                  `
-                : ""
-            }
-
+            ${article.summary ? `
+                <div class="article-summary">
+                    ${escapeHtml(article.summary)}
+                </div>
+            ` : ""}
 
             <div class="article-body">
-
-                ${escapeHtml(
-                    article.content ||
-                    "No article content available."
-                )}
-
+                ${escapeHtml(article.content || "No article content available.")}
             </div>
 
-
-            <button
-                class="back-button"
-                onclick="closeArticle()"
-            >
-
+            <button class="back-button" id="backToNews">
                 ← Back to Town News
-
             </button>
 
-
         </div>
-
     `;
 
+    newsListSection.style.display = "none";
+    articleReader.style.display = "block";
 
-    newsListSection.style.display =
-        "none";
+    document.getElementById("backToNews").addEventListener(
+        "click",
+        closeArticle
+    );
 
-
-    articleReader.style.display =
-        "block";
-
-
-    window.scrollTo({
-        top:0,
-        behavior:"smooth"
+    articleReaderContent.querySelectorAll("[data-lightbox-src]").forEach(image => {
+        image.addEventListener("click", () => {
+            openLightbox(image.dataset.lightboxSrc);
+        });
     });
 
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 }
-
 
 /* =====================================================
    CLOSE ARTICLE
 ===================================================== */
 
-function closeArticle(){
-
-    articleReader.style.display =
-        "none";
-
-
-    newsListSection.style.display =
-        "block";
-
-
-    selectedArticle =
-        null;
-
+function closeArticle() {
+    articleReader.style.display = "none";
+    newsListSection.style.display = "block";
+    selectedArticle = null;
 
     window.scrollTo({
-        top:0,
-        behavior:"smooth"
+        top: 0,
+        behavior: "smooth"
     });
-
 }
 
-
 /* =====================================================
-   LOAD NEWS
+   NEWS CARD EVENTS
 ===================================================== */
 
-async function loadNews(){
+newsGrid.addEventListener("click", event => {
+    const card = event.target.closest("[data-article-id]");
 
+    if (card) {
+        openArticle(card.dataset.articleId);
+    }
+});
+
+newsGrid.addEventListener("keydown", event => {
+    const card = event.target.closest("[data-article-id]");
+
+    if (
+        card &&
+        (event.key === "Enter" || event.key === " ")
+    ) {
+        event.preventDefault();
+        openArticle(card.dataset.articleId);
+    }
+});
+
+/* =====================================================
+   LOAD NEWS FROM SUPABASE
+===================================================== */
+
+async function loadNews() {
     newsGrid.innerHTML = `
-
         <div class="message">
-
-            <div class="message-icon">
-                📰
-            </div>
-
-            <h2>
-                Loading Town News
-            </h2>
-
-            <p>
-                Please wait while we load the latest stories.
-            </p>
-
+            <div class="message-icon">📰</div>
+            <h2>Loading Town News</h2>
+            <p>Please wait while we load the latest stories.</p>
         </div>
-
     `;
 
-
-    const {
-        data,
-        error
-    } = await client
-
-        .from("news")
-
-        .select("*")
-
-        .eq(
-            "status",
-            "published"
-        )
-
-        .order(
-            "created_at",
-            {
-                ascending:false
-            }
-        );
-
-
-    if(error){
-
-        console.error(
-            "❌ News loading error:",
+    try {
+        const {
+            data,
             error
-        );
+        } = await client
+            .from("news")
+            .select("*")
+            .eq("status", "published")
+            .order("created_at", {
+                ascending: false
+            });
 
+        if (error) throw error;
 
-        newsCount.textContent =
-            "";
+        allNews = Array.isArray(data) ? data : [];
 
+        populateCategories();
+        renderNews();
+
+    } catch (error) {
+        console.error("News loading error:", error);
+
+        newsCount.textContent = "";
 
         newsGrid.innerHTML = `
-
             <div class="message">
-
-                <div class="message-icon">
-                    ⚠️
-                </div>
-
-                <h2>
-                    Unable to load Town News
-                </h2>
-
-                <p>
-                    ${escapeHtml(
-                        error.message
-                    )}
-                </p>
-
+                <div class="message-icon">⚠️</div>
+                <h2>Unable to load Town News</h2>
+                <p>${escapeHtml(error.message || "Please try again later.")}</p>
             </div>
-
         `;
-
-        return;
-
     }
-
-
-    allNews =
-        Array.isArray(data)
-            ? data
-            : [];
-
-
-    populateCategories();
-
-    renderNews();
-
 }
 
-
 /* =====================================================
-   SEARCH
+   SEARCH AND FILTER EVENTS
 ===================================================== */
 
-searchInput.addEventListener(
-    "input",
-    renderNews
-);
-
-
-/* =====================================================
-   CATEGORY
-===================================================== */
-
-categoryFilter.addEventListener(
-    "change",
-    renderNews
-);
-
+searchInput.addEventListener("input", renderNews);
+categoryFilter.addEventListener("change", renderNews);
 
 /* =====================================================
    LIGHTBOX
 ===================================================== */
 
-function openLightbox(src){
+function openLightbox(src) {
+    const safeSrc = safeImageUrl(src);
 
-    const lightbox =
-        document.getElementById(
-            "lightbox"
-        );
+    if (!safeSrc) return;
 
-    const image =
-        document.getElementById(
-            "lightboxImg"
-        );
+    const lightbox = document.getElementById("lightbox");
+    const image = document.getElementById("lightboxImg");
 
-
-    image.src =
-        src;
-
-
-    lightbox.style.display =
-        "flex";
-
+    image.src = safeSrc;
+    lightbox.style.display = "flex";
 }
 
+function closeLightbox() {
+    const lightbox = document.getElementById("lightbox");
+    const image = document.getElementById("lightboxImg");
 
-function closeLightbox(){
-
-    document.getElementById(
-        "lightbox"
-    ).style.display =
-        "none";
-
+    lightbox.style.display = "none";
+    image.src = "";
 }
 
-
-/* =====================================================
-   ESC KEY
-===================================================== */
-
-document.addEventListener(
-    "keydown",
-    event => {
-
-        if(
-            event.key === "Escape"
-        ){
-
-            closeLightbox();
-
-        }
-
-    }
+document.getElementById("lightbox").addEventListener(
+    "click",
+    closeLightbox
 );
 
-
 /* =====================================================
-   PWA DETECTION
+   KEYBOARD CONTROLS
 ===================================================== */
 
-function isPWA(){
-
-    return window.matchMedia(
-        "(display-mode: standalone)"
-    ).matches
-
-    ||
-
-    window.navigator.standalone === true;
-
-}
-
-
-if(isPWA()){
-
-    document.getElementById(
-        "pwaBar"
-    ).style.display =
-        "flex";
-
-}
-
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeLightbox();
+        closeDrawer();
+    }
+});
 
 /* =====================================================
    START
@@ -1975,5 +1364,4 @@ loadNews();
 </script>
 
 </body>
-
 </html>

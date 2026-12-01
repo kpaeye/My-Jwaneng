@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.json">
-
 <meta name="theme-color" content="#0b1f3a">
 
 <title>My Jwaneng - Jobs & Opportunities</title>
@@ -12,384 +12,944 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+* {
+    box-sizing: border-box;
+}
 
 body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  background: #f4f6f9;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f6f9;
+    color: #263746;
 }
 
-/* HEADER */
-header {
-  background: linear-gradient(135deg, #0b1f3a, #174a8b);
-  color: white;
-  text-align: center;
-  padding: 40px 20px;
+/* =========================
+   MAIN NAVIGATION
+========================= */
+
+.main-nav {
+    height: 76px;
+    background: linear-gradient(110deg, #0b1f3a, #174a8b);
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    gap: 22px;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    box-shadow: 0 3px 15px rgba(0,0,0,.16);
 }
 
-header h1 {
-  margin: 0;
-  font-size: 34px;
+.menu-btn {
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 9px;
+    background: rgba(255,255,255,.08);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
 }
 
-header p {
-  margin-top: 10px;
-  opacity: 0.9;
-  font-size: 16px;
+.menu-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
 }
 
-/* HERO */
+.menu-lines span {
+    width: 19px;
+    height: 2px;
+    background: white;
+    border-radius: 3px;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+    white-space: nowrap;
+}
+
+.logo span,
+.drawer-logo span {
+    color: #55b9f2;
+}
+
+.nav-tagline {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    color: rgba(255,255,255,.7);
+}
+
+.nav-spacer {
+    flex: 1;
+}
+
+.nav-location {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    color: rgba(255,255,255,.9);
+    white-space: nowrap;
+}
+
+.nav-dot {
+    width: 8px;
+    height: 8px;
+    background: #4bd68b;
+    border-radius: 50%;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 320px;
+    max-width: 88%;
+    height: 100vh;
+    height: 100dvh;
+    background: #0b1f3a;
+    color: white;
+    z-index: 1200;
+    transform: translateX(-105%);
+    transition: transform .3s ease;
+    overflow-y: auto;
+    padding: 28px 22px 35px;
+    box-shadow: 10px 0 35px rgba(0,0,0,.2);
+}
+
+.drawer.open {
+    transform: translateX(0);
+}
+
+.drawer-header {
+    padding: 12px 5px 25px;
+    border-bottom: 1px solid rgba(255,255,255,.13);
+    margin-bottom: 22px;
+}
+
+.drawer-logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.drawer-subtitle {
+    color: #9db5ce;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    margin-top: 7px;
+}
+
+.drawer-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 35px;
+    height: 35px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(255,255,255,.1);
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.drawer-section {
+    margin-bottom: 25px;
+}
+
+.drawer-label {
+    color: #75bff0;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.7px;
+    margin: 0 0 10px 10px;
+}
+
+.drawer-link {
+    display: block;
+    padding: 12px 13px;
+    border-radius: 8px;
+    color: #dce8f4;
+    text-decoration: none;
+    font-size: 14px;
+    margin: 3px 0;
+    transition: background .2s ease, color .2s ease;
+}
+
+.drawer-link:hover {
+    background: rgba(255,255,255,.09);
+    color: white;
+}
+
+.drawer-link.active {
+    background: #174a8b;
+    color: white;
+    border-left: 3px solid #55b9f2;
+    font-weight: bold;
+}
+
+.drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 1100;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+}
+
+.drawer-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =========================
+   PAGE HEADER
+========================= */
+
+.page-header {
+    background: linear-gradient(135deg, #0b1f3a, #174a8b);
+    color: white;
+    padding: 48px 20px;
+    text-align: center;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 34px;
+}
+
+.page-header p {
+    margin: 10px 0 0;
+    opacity: .9;
+    font-size: 16px;
+}
+
+/* =========================
+   INTRODUCTION / STATS
+========================= */
+
 .hero {
-  background: white;
-  margin: 15px;
-  padding: 25px;
-  border-radius: 15px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    background: white;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    width: calc(100% - 30px);
+    max-width: 1200px;
+}
+
+.hero h2 {
+    color: #0b1f3a;
+    margin-top: 0;
 }
 
 .stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 12px;
-  margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
 }
 
 .stat-card {
-  background: #f4f6f9;
-  text-align: center;
-  padding: 15px;
-  border-radius: 10px;
+    background: #f4f6f9;
+    text-align: center;
+    padding: 18px 15px;
+    border-radius: 10px;
 }
 
 .stat-card h3 {
-  margin: 0;
-  color: #0b1f3a;
-  font-size: 24px;
+    margin: 0 0 5px;
+    color: #0b1f3a;
+    font-size: 28px;
 }
 
-/* JOB CARDS */
+/* =========================
+   JOB LISTINGS
+========================= */
+
+.jobs-section {
+    max-width: 1200px;
+    margin: 30px auto 60px;
+    padding: 0 15px;
+}
+
+.jobs-section h2 {
+    color: #0b1f3a;
+    margin-bottom: 20px;
+}
+
+#jobsContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+}
+
 .job-card {
-  background: white;
-  padding: 18px;
-  margin-bottom: 15px;
-  border-radius: 12px;
-  border-left: 5px solid #0b1f3a;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-  cursor: pointer;
-  transition: all 0.3s ease;
-  position: relative;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 5px solid #0b1f3a;
+    box-shadow: 0 3px 10px rgba(0,0,0,.07);
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+    position: relative;
+    min-height: 125px;
 }
 
 .job-card:hover {
-  transform: translateY(-3px);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0,0,0,.11);
 }
 
 .job-title {
-  font-size: 18px;
-  font-weight: bold;
-  color: #0b1f3a;
+    font-size: 18px;
+    font-weight: bold;
+    color: #0b1f3a;
+    padding-right: 95px;
 }
 
 .job-company {
-  color: #555;
-  margin-top: 5px;
+    color: #555;
+    margin-top: 8px;
 }
 
 .job-meta {
-  font-size: 13px;
-  color: #777;
-  margin-top: 8px;
+    font-size: 13px;
+    color: #777;
+    margin-top: 12px;
 }
 
-/* STATUS BADGE */
 .job-status {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  font-size: 11px;
-  padding: 5px 10px;
-  border-radius: 20px;
-  font-weight: bold;
+    position: absolute;
+    top: 15px;
+    right: 12px;
+    font-size: 10px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-weight: bold;
 }
 
-.active {
-  background: #e6fff0;
-  color: #00a651;
-  border: 1px solid #00a651;
+.job-status.active {
+    background: #e6fff0;
+    color: #008b45;
+    border: 1px solid #00a651;
 }
 
-.soon {
-  background: #fff6e0;
-  color: #ff9800;
-  border: 1px solid #ff9800;
+.job-status.soon {
+    background: #fff6e0;
+    color: #b87500;
+    border: 1px solid #ff9800;
 }
 
-.expired {
-  background: #ffe6e6;
-  color: #d10000;
-  border: 1px solid #d10000;
+.job-status.expired {
+    background: #ffe6e6;
+    color: #d10000;
+    border: 1px solid #d10000;
 }
 
-/* MODAL */
+.empty-state {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    color: #687887;
+    grid-column: 1 / -1;
+}
+
+/* =========================
+   JOB DETAILS MODAL
+========================= */
+
 .modal {
-  display: none;
-  position: fixed;
-  z-index: 999;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.65);
-  overflow-y: auto;
+    display: none;
+    position: fixed;
+    z-index: 1500;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,.65);
+    overflow-y: auto;
+    padding: 20px 0;
 }
 
 .modal-content {
-  background: white;
-  margin: 40px auto;
-  padding: 25px;
-  width: 90%;
-  max-width: 650px;
-  border-radius: 12px;
+    background: white;
+    margin: 20px auto;
+    padding: 25px;
+    width: 90%;
+    max-width: 650px;
+    border-radius: 12px;
+    position: relative;
+}
+
+.modal-content h2 {
+    color: #0b1f3a;
+    padding-right: 30px;
+}
+
+.modal-content p {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 
 .close {
-  float: right;
-  font-size: 20px;
-  cursor: pointer;
-  color: #666;
+    position: absolute;
+    top: 17px;
+    right: 20px;
+    border: 0;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+    color: #666;
 }
 
 .apply-btn {
-  display: inline-block;
-  background: #0b1f3a;
-  color: white;
-  padding: 12px 20px;
-  border-radius: 6px;
-  text-decoration: none;
-  margin-top: 15px;
+    display: inline-block;
+    background: #0b1f3a;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 15px;
 }
 
 .apply-btn:hover {
-  background: #174a8b;
-}
-/* ================= PWA BAR ================= */
-.pwa-bar{
-    position:fixed;
-    bottom:0;
-    left:0;
-    width:100%;
-    background:#001f3f;
-    display:none;
-    justify-content:space-around;
-    padding:10px 0;
-    border-top:1px solid rgba(79,195,247,0.3);
-    z-index:10000;
+    background: #174a8b;
 }
 
-.pwa-bar a{
-    color:white;
-    text-decoration:none;
-    font-size:12px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
+/* =========================
+   FOOTER
+========================= */
+
+.page-footer {
+    background: #0b1f3a;
+    color: #c5d4e3;
+    text-align: center;
+    padding: 24px 15px;
+    font-size: 12px;
 }
 
-.pwa-bar span{
-    color:#4fc3f7;
-    font-size:18px;
+.page-footer a {
+    color: #55b9f2;
+    text-decoration: none;
 }
 
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 650px) {
+    .main-nav {
+        height: 68px;
+        padding: 0 15px;
+        gap: 13px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .nav-tagline {
+        display: none;
+    }
+
+    .nav-location {
+        font-size: 11px;
+        gap: 6px;
+    }
+
+    .page-header {
+        padding: 38px 18px;
+    }
+
+    .page-header h1 {
+        font-size: 27px;
+    }
+
+    .page-header p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .hero {
+        margin: 15px auto;
+    }
+
+    .jobs-section {
+        margin-top: 25px;
+    }
+
+    #jobsContainer {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<header>
-  <h1>Jobs & Opportunities</h1>
-  <p>Connecting People, Businesses & Opportunities in Jwaneng</p>
+<!-- =========================
+     TOP NAVIGATION
+========================= -->
+
+<header class="main-nav">
+
+    <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="drawer"
+    >
+        <div class="menu-lines">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </button>
+
+    <a href="index.html" class="logo">
+        My<span>Jwaneng</span>
+    </a>
+
+    <div class="nav-tagline">
+        A SMART COMMUNITY PLATFORM
+    </div>
+
+    <div class="nav-spacer"></div>
+
+    <div class="nav-location">
+        <span class="nav-dot"></span>
+        Jwaneng, Botswana
+    </div>
+
 </header>
 
-<div class="hero">
-  <h2>Find Your Next Opportunity</h2>
+<!-- =========================
+     SIDEBAR
+========================= -->
 
-  <div class="stats">
-    <div class="stat-card">
-      <h3 id="jobCount">0</h3>
-      <span>Active Jobs</span>
+<aside class="drawer" id="drawer" aria-label="Main navigation">
+
+    <button
+        class="drawer-close"
+        id="drawerClose"
+        aria-label="Close menu"
+    >
+        ×
+    </button>
+
+    <div class="drawer-header">
+        <div class="drawer-logo">
+            My<span>Jwaneng</span>
+        </div>
+
+        <div class="drawer-subtitle">
+            Smart Community Platform
+        </div>
     </div>
-  </div>
+
+    <div class="drawer-section">
+        <div class="drawer-label">TOWN</div>
+
+        <a class="drawer-link" href="index.html">Home</a>
+        <a class="drawer-link" href="townnews.html">Town News</a>
+        <a class="drawer-link" href="publicnoticeboard.html">Public Notices</a>
+        <a class="drawer-link" href="events.html">Events</a>
+    </div>
+
+    <div class="drawer-section">
+        <div class="drawer-label">OPPORTUNITIES</div>
+
+        <a class="drawer-link active" href="jobs.html" aria-current="page">
+            Jobs & Opportunities
+        </a>
+
+        <a class="drawer-link" href="marketplace.html">Marketplace</a>
+        <a class="drawer-link" href="businesses.html">Local Businesses</a>
+    </div>
+
+    <div class="drawer-section">
+        <div class="drawer-label">COMMUNITY</div>
+
+        <a class="drawer-link" href="townconnect.html">TownConnect</a>
+        <a class="drawer-link" href="tourism.html">Tourism</a>
+        <a class="drawer-link" href="safety.html">Safety & Emergency</a>
+        <a class="drawer-link" href="galaxyfc.html">Jwaneng Galaxy FC</a>
+    </div>
+
+</aside>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+<!-- =========================
+     PAGE HEADER
+========================= -->
+
+<section class="page-header">
+    <h1>Jobs & Opportunities</h1>
+    <p>Connecting People, Businesses & Opportunities in Jwaneng</p>
+</section>
+
+<!-- =========================
+     INTRODUCTION AND STATS
+========================= -->
+
+<section class="hero">
+    <h2>Find Your Next Opportunity</h2>
+
+    <p>
+        Explore employment opportunities and discover new ways
+        to grow your career and participate in the local economy.
+    </p>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3 id="jobCount">0</h3>
+            <span>Active Jobs</span>
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     JOB LISTINGS
+========================= -->
+
+<section class="jobs-section">
+    <h2>Latest Opportunities</h2>
+    <div id="jobsContainer">
+        <div class="empty-state">Loading opportunities...</div>
+    </div>
+</section>
+
+<!-- =========================
+     JOB DETAILS MODAL
+========================= -->
+
+<div class="modal" id="jobModal" role="dialog" aria-modal="true" aria-labelledby="m_title">
+
+    <div class="modal-content">
+
+        <button class="close" onclick="closeModal()" aria-label="Close job details">
+            ×
+        </button>
+
+        <h2 id="m_title"></h2>
+
+        <p><b>Company:</b> <span id="m_company"></span></p>
+        <p><b>Location:</b> <span id="m_location"></span></p>
+        <p><b>Type:</b> <span id="m_type"></span></p>
+
+        <p><b>Description:</b></p>
+        <p id="m_description"></p>
+
+        <p><b>Requirements:</b></p>
+        <p id="m_requirements"></p>
+
+        <p><b>Closing Date:</b> <span id="m_closing"></span></p>
+
+        <p><b>Contact:</b></p>
+        <p id="m_contact"></p>
+
+        <a
+            id="m_apply"
+            class="apply-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Apply Now
+        </a>
+
+    </div>
 </div>
 
-<div style="padding:15px;">
-  <h2>Latest Opportunities</h2>
-  <div id="jobsContainer">Loading jobs...</div>
-</div>
+<footer class="page-footer">
+    © <span id="footerYear"></span> My Jwaneng
+    &nbsp;·&nbsp; Built by A-eye Group
+</footer>
 
-<!-- MODAL -->
-<div class="modal" id="jobModal">
-  <div class="modal-content">
-    <span class="close" onclick="closeModal()">✖</span>
-
-    <h2 id="m_title"></h2>
-
-    <p><b>Company:</b> <span id="m_company"></span></p>
-    <p><b>Location:</b> <span id="m_location"></span></p>
-    <p><b>Type:</b> <span id="m_type"></span></p>
-
-    <p><b>Description:</b></p>
-    <p id="m_description"></p>
-
-    <p><b>Requirements:</b></p>
-    <p id="m_requirements"></p>
-
-    <p><b>Closing Date:</b> <span id="m_closing"></span></p>
-
-    <p><b>Contact:</b></p>
-    <p id="m_contact"></p>
-
-    <a id="m_apply" class="apply-btn" target="_blank">Apply Now</a>
-  </div>
-</div>
-<!-- PWA BAR -->
-<div class="pwa-bar" id="pwaBar">
-    <a href="index.html"><span>🏠</span>Home</a>
-    <a href="exploremyjwaneng.html"><span>🔍</span>Explore</a>
-    <a href="jobs.html"><span>💼</span>Jobs</a>
-    <a href="marketplace.html"><span>🛒</span>Market</a>
-    <a href="townnews.html"><span>📰</span>News</a>
-</div>
 <script>
+/* =========================
+   SUPABASE
+========================= */
 
-const supabaseUrl = "https://jxigyoxikaqwwzfnccej.supabase.co";
-const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp4aWd5b3hpa2Fxd3d6Zm5jY2VqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAwOTY4NDAsImV4cCI6MjA5NTY3Mjg0MH0.P_bXYxIXYkhwi6cfy4fwbkM_s2b9uV9j22BzftWxaAc";
-const client = supabase.createClient(supabaseUrl, supabaseKey);
+const supabaseUrl =
+    "https://jxigyoxikaqwwzfnccej.supabase.co";
+
+const supabaseKey =
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp4aWd5b3hpa2Fxd3d6Zm5jY2VqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAwOTY4NDAsImV4cCI6MjA5NTY3Mjg0MH0.P_bXYxIXYkhwi6cfy4fwbkM_s2b9uV9j22BzftWxaAc";
+   
+
+const client = window.supabase.createClient(
+    supabaseUrl,
+    supabaseKey
+);
 
 let jobsData = [];
 
-/* ================= STATUS LOGIC ================= */
-function getStatus(dateStr){
+/* =========================
+   SIDEBAR
+========================= */
 
-  if(!dateStr) return {text:"Unknown", class:"soon"};
+const drawer = document.getElementById("drawer");
+const drawerOverlay = document.getElementById("drawerOverlay");
+const menuBtn = document.getElementById("menuBtn");
+const drawerClose = document.getElementById("drawerClose");
 
-  const today = new Date();
-  const expiry = new Date(dateStr);
-
-  const diff = Math.ceil((expiry - today) / (1000*60*60*24));
-
-  if(diff < 0){
-    return {text:"Expired", class:"expired"};
-  }
-  if(diff <= 3){
-    return {text:"Closing Soon", class:"soon"};
-  }
-  return {text:"Active", class:"active"};
+function openDrawer() {
+    drawer.classList.add("open");
+    drawerOverlay.classList.add("show");
+    document.body.style.overflow = "hidden";
+    menuBtn.setAttribute("aria-expanded", "true");
 }
 
-/* ================= LOAD JOBS ================= */
-async function loadJobs(){
-
-  const { data } = await client
-    .from("jobs")
-    .select("*")
-    .order("created_at", { ascending:false });
-
-  jobsData = data || [];
-
-  let activeCount = 0;
-
-  jobsData.forEach(job => {
-    const status = getStatus(job.closing_date);
-    if(status.text === "Active") activeCount++;
-  });
-
-  document.getElementById("jobCount").innerText = activeCount;
-
-  renderJobs();
+function closeDrawer() {
+    drawer.classList.remove("open");
+    drawerOverlay.classList.remove("show");
+    document.body.style.overflow = "";
+    menuBtn.setAttribute("aria-expanded", "false");
 }
 
-/* ================= RENDER ================= */
-function renderJobs(){
+menuBtn.addEventListener("click", openDrawer);
+drawerClose.addEventListener("click", closeDrawer);
+drawerOverlay.addEventListener("click", closeDrawer);
 
-  const container = document.getElementById("jobsContainer");
-  container.innerHTML = "";
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeDrawer();
+        closeModal();
+    }
+});
 
-  jobsData.forEach((job, index) => {
+document.querySelectorAll(".drawer-link").forEach(link => {
+    link.addEventListener("click", closeDrawer);
+});
 
-    const status = getStatus(job.closing_date);
+/* =========================
+   HELPERS
+========================= */
 
-    container.innerHTML += `
-      <div class="job-card" onclick="openJob(${index})">
-
-        <div class="job-status ${status.class}">
-          ${status.text}
-        </div>
-
-        <div class="job-title">${job.title || ""}</div>
-        <div class="job-company">${job.company || ""}</div>
-
-        <div class="job-meta">
-          📍 ${job.location || "N/A"} |
-          💼 ${job.job_type || "N/A"}
-        </div>
-
-      </div>
-    `;
-  });
+function escapeHtml(value) {
+    return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
 }
 
-/* ================= MODAL ================= */
-function openJob(index){
+/* =========================
+   STATUS LOGIC
+========================= */
 
-  const job = jobsData[index];
+function getStatus(dateStr) {
+    if (!dateStr) {
+        return { text: "Unknown", class: "soon" };
+    }
 
-  document.getElementById("m_title").innerText = job.title || "";
-  document.getElementById("m_company").innerText = job.company || "";
-  document.getElementById("m_location").innerText = job.location || "";
-  document.getElementById("m_type").innerText = job.job_type || "";
-  document.getElementById("m_description").innerText = job.description || "";
-  document.getElementById("m_requirements").innerText = job.requirements || "";
-  document.getElementById("m_closing").innerText = job.closing_date || "";
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
 
-  let contact = "";
-  if(job.application_email) contact += job.application_email;
-  if(job.contact_number) contact += " | " + job.contact_number;
+    const expiry = new Date(dateStr);
+    expiry.setHours(0, 0, 0, 0);
 
-  document.getElementById("m_contact").innerText = contact || "N/A";
+    const diff = Math.ceil(
+        (expiry - today) / (1000 * 60 * 60 * 24)
+    );
 
-  const btn = document.getElementById("m_apply");
+    if (diff < 0) {
+        return { text: "Expired", class: "expired" };
+    }
 
-  if(job.application_link){
-    btn.style.display = "inline-block";
-    btn.href = job.application_link;
-  } else {
-    btn.style.display = "none";
-  }
+    if (diff <= 3) {
+        return { text: "Closing Soon", class: "soon" };
+    }
 
-  document.getElementById("jobModal").style.display = "block";
+    return { text: "Active", class: "active" };
 }
 
-function closeModal(){
-  document.getElementById("jobModal").style.display = "none";
+/* =========================
+   LOAD JOBS
+========================= */
+
+async function loadJobs() {
+    const container = document.getElementById("jobsContainer");
+
+    try {
+        const { data, error } = await client
+            .from("jobs")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        jobsData = data || [];
+
+        let activeCount = 0;
+
+        jobsData.forEach(job => {
+            const status = getStatus(job.closing_date);
+
+            if (status.text === "Active") {
+                activeCount++;
+            }
+        });
+
+        document.getElementById("jobCount").innerText = activeCount;
+
+        renderJobs();
+
+    } catch (error) {
+        console.error("Jobs loading error:", error);
+
+        container.innerHTML = `
+            <div class="empty-state">
+                Opportunities are currently unavailable.
+                Please try again later.
+            </div>
+        `;
+    }
 }
 
-window.onclick = function(e){
-  if(e.target === document.getElementById("jobModal")){
-    closeModal();
-  }
-};
+/* =========================
+   RENDER JOBS
+========================= */
+
+function renderJobs() {
+    const container = document.getElementById("jobsContainer");
+
+    if (!jobsData.length) {
+        container.innerHTML = `
+            <div class="empty-state">
+                There are currently no opportunities listed.
+                Please check again soon.
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = jobsData.map((job, index) => {
+        const status = getStatus(job.closing_date);
+
+        return `
+            <div
+                class="job-card"
+                onclick="openJob(${index})"
+                role="button"
+                tabindex="0"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openJob(${index})}"
+            >
+                <div class="job-status ${status.class}">
+                    ${escapeHtml(status.text)}
+                </div>
+
+                <div class="job-title">
+                    ${escapeHtml(job.title)}
+                </div>
+
+                <div class="job-company">
+                    ${escapeHtml(job.company)}
+                </div>
+
+                <div class="job-meta">
+                    📍 ${escapeHtml(job.location || "N/A")}
+                    &nbsp;|&nbsp;
+                    💼 ${escapeHtml(job.job_type || "N/A")}
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+/* =========================
+   JOB DETAILS MODAL
+========================= */
+
+function openJob(index) {
+    const job = jobsData[index];
+
+    if (!job) return;
+
+    document.getElementById("m_title").innerText = job.title || "";
+    document.getElementById("m_company").innerText = job.company || "";
+    document.getElementById("m_location").innerText = job.location || "";
+    document.getElementById("m_type").innerText = job.job_type || "";
+    document.getElementById("m_description").innerText = job.description || "";
+    document.getElementById("m_requirements").innerText = job.requirements || "";
+    document.getElementById("m_closing").innerText = job.closing_date || "";
+
+    let contact = "";
+
+    if (job.application_email) {
+        contact += job.application_email;
+    }
+
+    if (job.contact_number) {
+        contact += (contact ? " | " : "") + job.contact_number;
+    }
+
+    document.getElementById("m_contact").innerText = contact || "N/A";
+
+    const btn = document.getElementById("m_apply");
+
+    if (job.application_link) {
+        btn.style.display = "inline-block";
+        btn.href = job.application_link;
+    } else {
+        btn.style.display = "none";
+        btn.removeAttribute("href");
+    }
+
+    document.getElementById("jobModal").style.display = "block";
+    document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+    const modal = document.getElementById("jobModal");
+
+    if (modal) {
+        modal.style.display = "none";
+    }
+
+    if (!drawer.classList.contains("open")) {
+        document.body.style.overflow = "";
+    }
+}
+
+window.addEventListener("click", event => {
+    if (event.target === document.getElementById("jobModal")) {
+        closeModal();
+    }
+});
+
+/* =========================
+   FOOTER YEAR
+========================= */
+
+document.getElementById("footerYear").textContent =
+    new Date().getFullYear();
+
+/* =========================
+   INITIALISE
+========================= */
 
 loadJobs();
-
-/* PWA DETECTION */
-function isPWA(){
-    return window.matchMedia('(display-mode: standalone)').matches ||
-           window.navigator.standalone === true;
-}
-
-if(isPWA()){
-    document.getElementById("pwaBar").style.display = "flex";
-}
 </script>
 
 </body>

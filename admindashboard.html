@@ -1,8 +1,14 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+/>
 
 <title>My Jwaneng Admin Dashboard</title>
 
@@ -10,146 +16,473 @@
 
 <style>
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   display: flex;
   background: #f4f6f9;
+  color: #172033;
 }
 
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
 .sidebar {
+
   width: 220px;
+
   background: #0b1f3a;
+
   color: white;
+
   height: 100vh;
+
   padding: 20px;
+
   position: fixed;
-  box-sizing: border-box;
+
+  left: 0;
+  top: 0;
+
+  overflow-y: auto;
 }
 
 .sidebar h2 {
+
   margin-top: 0;
+
+  margin-bottom: 25px;
+
+  font-size: 22px;
 }
 
 .sidebar a {
+
   display: block;
+
   color: white;
-  padding: 10px;
+
+  padding: 11px 12px;
+
   margin-bottom: 5px;
+
   cursor: pointer;
+
   text-decoration: none;
+
   border-radius: 6px;
+
+  transition: background 0.2s ease;
 }
 
 .sidebar a:hover {
+
   background: #1d3b66;
 }
 
+
+/* =====================================================
+   MAIN
+===================================================== */
+
 .main {
-  margin-left: 240px;
-  padding: 20px;
-  width: 100%;
-  box-sizing: border-box;
+
+  margin-left: 220px;
+
+  padding: 25px;
+
+  width: calc(100% - 220px);
+
+  max-width: 1400px;
 }
 
+
+/* =====================================================
+   CARDS
+===================================================== */
+
 .card {
+
   background: white;
-  padding: 20px;
+
+  padding: 22px;
+
   border-radius: 10px;
+
   margin-bottom: 20px;
+
+  box-shadow:
+    0 2px 8px rgba(0,0,0,0.05);
 }
+
+.card h3 {
+
+  margin-top: 0;
+
+  color: #0b1f3a;
+}
+
+
+/* =====================================================
+   FORM ELEMENTS
+===================================================== */
 
 input,
 textarea,
 select {
+
   width: 100%;
-  padding: 10px;
+
+  padding: 11px;
+
   margin: 6px 0 12px;
-  border: 1px solid #ddd;
+
+  border: 1px solid #d8dde5;
+
   border-radius: 6px;
+
   box-sizing: border-box;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  background: white;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+
+  outline: none;
+
+  border-color: #174a8b;
+
+  box-shadow:
+    0 0 0 2px rgba(23,74,139,0.08);
 }
 
 textarea {
+
   min-height: 100px;
+
   resize: vertical;
 }
 
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
 button {
+
   background: #0b1f3a;
+
   color: white;
-  padding: 8px 12px;
+
+  padding: 9px 14px;
+
   border: none;
+
   cursor: pointer;
+
   border-radius: 5px;
+
   margin-right: 5px;
+
+  font-size: 14px;
 }
 
 button:hover {
+
   background: #174a8b;
 }
 
 button:disabled {
+
   opacity: 0.6;
+
   cursor: not-allowed;
 }
+
+.delete-btn {
+
+  background: #9b1c1c;
+}
+
+.delete-btn:hover {
+
+  background: #7c1515;
+}
+
+.small-btn {
+
+  font-size: 12px;
+
+  padding: 5px 8px;
+}
+
+
+/* =====================================================
+   SECTIONS
+===================================================== */
 
 .hidden {
   display: none;
 }
 
+
+/* =====================================================
+   LIST ITEMS
+===================================================== */
+
 .item {
-  padding: 10px;
+
+  padding: 15px 0;
+
   border-bottom: 1px solid #eee;
 }
 
-.small-btn {
-  font-size: 12px;
-  padding: 5px 8px;
+.item:last-child {
+
+  border-bottom: none;
 }
 
+.item-title {
+
+  font-size: 16px;
+
+  font-weight: bold;
+
+  color: #0b1f3a;
+
+  margin-bottom: 5px;
+}
+
+.item-meta {
+
+  font-size: 12px;
+
+  color: #687386;
+
+  margin-bottom: 8px;
+}
+
+.item-message {
+
+  font-size: 14px;
+
+  line-height: 1.5;
+
+  color: #394457;
+
+  white-space: pre-wrap;
+}
+
+
+/* =====================================================
+   UPDATE TYPE BADGES
+===================================================== */
+
+.update-badge {
+
+  display: inline-block;
+
+  font-size: 11px;
+
+  font-weight: bold;
+
+  text-transform: uppercase;
+
+  padding: 4px 8px;
+
+  border-radius: 4px;
+
+  margin-right: 7px;
+
+  background: #e9eef5;
+
+  color: #0b1f3a;
+}
+
+.update-badge.alert {
+
+  background: #fdecec;
+
+  color: #9b1c1c;
+}
+
+.update-badge.announcement {
+
+  background: #eef6ff;
+
+  color: #174a8b;
+}
+
+.update-badge.notice {
+
+  background: #f1f3f5;
+
+  color: #4a5565;
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
 .status {
+
   margin-top: 12px;
+
   padding: 10px;
+
   border-radius: 6px;
+
   display: none;
+
+  line-height: 1.4;
 }
 
 .status.success {
+
   display: block;
+
   background: #e8f7ee;
+
   color: #176b3a;
+
   border: 1px solid #b7e4c7;
 }
 
 .status.error {
+
   display: block;
+
   background: #fdecec;
+
   color: #9b1c1c;
+
   border: 1px solid #f5b5b5;
 }
 
 .status.info {
+
   display: block;
+
   background: #eef6ff;
+
   color: #174a8b;
+
   border: 1px solid #c7ddf7;
 }
 
+
+/* =====================================================
+   NOTIFICATION BADGE
+===================================================== */
+
 .notification-badge {
+
   display: inline-block;
+
   margin-top: 10px;
+
   padding: 5px 8px;
+
   border-radius: 5px;
+
   background: #eef6ff;
+
   color: #174a8b;
+
   font-size: 12px;
 }
 
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.empty-state {
+
+  color: #7a8494;
+
+  padding: 15px 0;
+
+  font-size: 14px;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 800px) {
+
+  body {
+    display: block;
+  }
+
+  .sidebar {
+
+    position: relative;
+
+    width: 100%;
+
+    height: auto;
+
+    padding: 15px;
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 5px;
+  }
+
+  .sidebar h2 {
+
+    width: 100%;
+
+    margin-bottom: 10px;
+  }
+
+  .sidebar a {
+
+    margin: 0;
+
+    padding: 8px 10px;
+  }
+
+  .main {
+
+    margin-left: 0;
+
+    width: 100%;
+
+    padding: 15px;
+  }
+
+}
+
+
+/* =====================================================
+   NEWS
+===================================================== */
+
 </style>
+
 </head>
 
 <body>
+
 
 <!-- =====================================================
      SIDEBAR
@@ -157,19 +490,37 @@ button:disabled {
 
 <div class="sidebar">
 
-  <h2>Admin</h2>
+  <h2>My Jwaneng Admin</h2>
 
-  <a onclick="showSection('news')">News</a>
-  <a onclick="showSection('updates')">Updates</a>
-  <a onclick="showSection('events')">Events</a>
-  <a onclick="showSection('jobs')">Jobs</a>
-  <a onclick="showSection('marketplace')">Marketplace</a>
-  <a onclick="showSection('businesses')">Businesses</a>
+  <a onclick="showSection('news')">
+    News
+  </a>
+
+  <a onclick="showSection('updates')">
+    Updates
+  </a>
+
+  <a onclick="showSection('events')">
+    Events
+  </a>
+
+  <a onclick="showSection('jobs')">
+    Jobs
+  </a>
+
+  <a onclick="showSection('marketplace')">
+    Marketplace
+  </a>
+
+  <a onclick="showSection('businesses')">
+    Businesses
+  </a>
 
 </div>
 
 
 <div class="main">
+
 
 <!-- =====================================================
      NEWS
@@ -224,7 +575,7 @@ button:disabled {
     ></div>
 
     <div class="notification-badge">
-      🔔 News subscribers will automatically be notified
+      News subscribers will automatically be notified
     </div>
 
   </div>
@@ -251,22 +602,60 @@ button:disabled {
 
     <h3>Add Update</h3>
 
+    <label for="update_type">
+      Type
+    </label>
+
     <select id="update_type">
 
-      <option>alert</option>
-      <option>announcement</option>
-      <option>notice</option>
+      <option value="alert">
+        Alert
+      </option>
+
+      <option value="announcement">
+        Announcement
+      </option>
+
+      <option value="notice">
+        Notice
+      </option>
 
     </select>
 
+
+    <label for="update_title">
+      Title
+    </label>
+
+    <input
+      id="update_title"
+      placeholder="Short headline, e.g. Water Supply Interruption"
+      maxlength="200"
+    >
+
+
+    <label for="update_message">
+      Message
+    </label>
+
     <textarea
       id="update_message"
-      placeholder="Message"
+      placeholder="Enter the full announcement, alert or notice..."
     ></textarea>
 
-    <button onclick="addUpdate()">
-      Post
+
+    <button
+      id="publishUpdateButton"
+      onclick="addUpdate()"
+    >
+      Publish Update
     </button>
+
+
+    <div
+      id="updateStatus"
+      class="status"
+    ></div>
 
   </div>
 
@@ -329,61 +718,109 @@ button:disabled {
 
 </div>
 
+
 <!-- =====================================================
      JOBS
 ===================================================== -->
+
 <div id="jobs" class="section hidden">
 
   <div class="card">
 
     <h3>Add Job</h3>
 
-    <input id="job_title" placeholder="Job Title">
+    <input
+      id="job_title"
+      placeholder="Job Title"
+    >
 
-    <input id="job_company" placeholder="Company">
+    <input
+      id="job_company"
+      placeholder="Company"
+    >
 
-    <input id="job_location" placeholder="Location">
+    <input
+      id="job_location"
+      placeholder="Location"
+    >
 
     <select id="job_type">
-      <option value="">Select Job Type</option>
-      <option>Permanent</option>
-      <option>Contract</option>
-      <option>Temporary</option>
-      <option>Internship</option>
-      <option>Graduate Programme</option>
-      <option>Part Time</option>
+
+      <option value="">
+        Select Job Type
+      </option>
+
+      <option>
+        Permanent
+      </option>
+
+      <option>
+        Contract
+      </option>
+
+      <option>
+        Temporary
+      </option>
+
+      <option>
+        Internship
+      </option>
+
+      <option>
+        Graduate Programme
+      </option>
+
+      <option>
+        Part Time
+      </option>
+
     </select>
 
-    <textarea id="job_description"
-      placeholder="Job Description"></textarea>
+    <textarea
+      id="job_description"
+      placeholder="Job Description"
+    ></textarea>
 
-    <textarea id="job_requirements"
-      placeholder="Requirements"></textarea>
+    <textarea
+      id="job_requirements"
+      placeholder="Requirements"
+    ></textarea>
 
-    <input id="job_email"
-      placeholder="Application Email">
+    <input
+      id="job_email"
+      placeholder="Application Email"
+    >
 
-    <input id="job_link"
-      placeholder="Application Link">
+    <input
+      id="job_link"
+      placeholder="Application Link"
+    >
 
-    <input id="job_contact"
-      placeholder="Contact Number">
+    <input
+      id="job_contact"
+      placeholder="Contact Number"
+    >
 
-    <input id="job_image"
-      placeholder="Image URL">
+    <input
+      id="job_image"
+      placeholder="Image URL"
+    >
 
-    <input id="job_closing_date"
-      type="date">
+    <input
+      id="job_closing_date"
+      type="date"
+    >
 
     <button onclick="addJob()">
       Post Job
     </button>
 
     <div class="notification-badge">
-      🔔 Job subscribers will automatically be notified
+      Job subscribers will automatically be notified
     </div>
 
   </div>
+
 
   <div class="card">
 
@@ -394,6 +831,8 @@ button:disabled {
   </div>
 
 </div>
+
+
 <!-- =====================================================
      MARKETPLACE
 ===================================================== -->
@@ -435,14 +874,37 @@ button:disabled {
         Select Category
       </option>
 
-      <option>electronics</option>
-      <option>vehicles</option>
-      <option>furniture</option>
-      <option>fashion</option>
-      <option>services</option>
-      <option>property</option>
-      <option>beauty care</option>
-      <option>other</option>
+      <option>
+        electronics
+      </option>
+
+      <option>
+        vehicles
+      </option>
+
+      <option>
+        furniture
+      </option>
+
+      <option>
+        fashion
+      </option>
+
+      <option>
+        services
+      </option>
+
+      <option>
+        property
+      </option>
+
+      <option>
+        beauty care
+      </option>
+
+      <option>
+        other
+      </option>
 
     </select>
 
@@ -563,15 +1025,28 @@ button:disabled {
     >
 
 
-    <h4>Operating Hours</h4>
+    <h4>
+      Operating Hours
+    </h4>
 
 
     <select id="biz_open_day">
 
-      <option>Mon-Fri</option>
-      <option>Mon-Sun</option>
-      <option>Weekends Only</option>
-      <option>Custom</option>
+      <option>
+        Mon-Fri
+      </option>
+
+      <option>
+        Mon-Sun
+      </option>
+
+      <option>
+        Weekends Only
+      </option>
+
+      <option>
+        Custom
+      </option>
 
     </select>
 
@@ -644,14 +1119,18 @@ window.showSection = function(id){
   document
     .querySelectorAll(".section")
     .forEach(section => {
+
       section.classList.add("hidden");
+
     });
 
   const target =
     document.getElementById(id);
 
   if(target){
+
     target.classList.remove("hidden");
+
   }
 
 };
@@ -674,7 +1153,71 @@ function val(id){
 
 
 /* =====================================================
-   STATUS MESSAGE
+   HTML ESCAPE
+===================================================== */
+
+function escapeHtml(value){
+
+  if(
+    value === null ||
+    value === undefined
+  ){
+
+    return "";
+
+  }
+
+  return String(value)
+
+    .replaceAll("&", "&amp;")
+
+    .replaceAll("<", "&lt;")
+
+    .replaceAll(">", "&gt;")
+
+    .replaceAll('"', "&quot;")
+
+    .replaceAll("'", "&#039;");
+
+}
+
+
+/* =====================================================
+   DATE FORMAT
+===================================================== */
+
+function formatDate(value){
+
+  if(!value){
+
+    return "";
+
+  }
+
+  try{
+
+    return new Date(value)
+      .toLocaleDateString(
+        "en-BW",
+        {
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        }
+      );
+
+  }
+  catch{
+
+    return "";
+
+  }
+
+}
+
+
+/* =====================================================
+   NEWS STATUS
 ===================================================== */
 
 function showNewsStatus(
@@ -699,6 +1242,31 @@ function showNewsStatus(
 
 
 /* =====================================================
+   UPDATE STATUS
+===================================================== */
+
+function showUpdateStatus(
+  message,
+  type = "info"
+){
+
+  const status =
+    document.getElementById(
+      "updateStatus"
+    );
+
+  if(!status) return;
+
+  status.className =
+    `status ${type}`;
+
+  status.textContent =
+    message;
+
+}
+
+
+/* =====================================================
    DELETE
 ===================================================== */
 
@@ -707,12 +1275,31 @@ async function deleteRow(
   id
 ){
 
+  const confirmed =
+    confirm(
+      "Are you sure you want to delete this item?"
+    );
+
+  if(!confirmed){
+
+    return;
+
+  }
+
+
   const {
     error
   } = await client
+
     .from(table)
+
     .delete()
-    .eq("id", id);
+
+    .eq(
+      "id",
+      id
+    );
+
 
   if(error){
 
@@ -726,7 +1313,36 @@ async function deleteRow(
     );
 
     return;
+
   }
+
+
+  if(table === "updates"){
+
+    loadUpdates();
+
+    return;
+
+  }
+
+
+  if(table === "news"){
+
+    loadNews();
+
+    return;
+
+  }
+
+
+  if(table === "jobs"){
+
+    loadJobs();
+
+    return;
+
+  }
+
 
   location.reload();
 
@@ -734,7 +1350,7 @@ async function deleteRow(
 
 
 /* =====================================================
-   🔔 SEND NEWS NOTIFICATION
+   NEWS PUSH NOTIFICATION
 ===================================================== */
 
 async function sendNewsNotification(article){
@@ -742,51 +1358,78 @@ async function sendNewsNotification(article){
   try{
 
     console.log(
-      "🔔 Sending My Jwaneng news notification..."
+      "Sending My Jwaneng news notification..."
     );
 
-    const articleId = article.id;
 
-    /* IMPORTANT:
-       News cards already use this URL format.
-       The notification should use the same article page.
-    */
+    const articleId =
+      article.id;
+
+
     const articleUrl =
       `https://myjwaneng.co.bw/news-article.html?id=${encodeURIComponent(articleId)}`;
 
+
     const notificationTitle =
       "New on My Jwaneng";
+
 
     const notificationMessage =
       article.title ||
       "A new news article has been published.";
 
-    const response = await fetch(
-      PUSH_FUNCTION_URL,
-      {
-        method: "POST",
 
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": supabaseKey,
-          "Authorization": `Bearer ${supabaseKey}`
-        },
+    const response =
+      await fetch(
+        PUSH_FUNCTION_URL,
+        {
 
-        body: JSON.stringify({
-          town: "Jwaneng",
-          category: "news",
-          title: notificationTitle,
-          message: notificationMessage,
-          url: articleUrl
-        })
-      }
-    );
+          method: "POST",
+
+          headers: {
+
+            "Content-Type":
+              "application/json",
+
+            "apikey":
+              supabaseKey,
+
+            "Authorization":
+              `Bearer ${supabaseKey}`
+
+          },
+
+          body:
+            JSON.stringify({
+
+              town:
+                "Jwaneng",
+
+              category:
+                "news",
+
+              title:
+                notificationTitle,
+
+              message:
+                notificationMessage,
+
+              url:
+                articleUrl
+
+            })
+
+        }
+      );
+
 
     let result = null;
 
+
     try{
 
-      result = await response.json();
+      result =
+        await response.json();
 
     }
     catch{
@@ -795,77 +1438,238 @@ async function sendNewsNotification(article){
 
     }
 
+
     if(!response.ok){
 
       console.error(
-        "❌ Push notification failed:",
+        "Push notification failed:",
         result
       );
 
       return {
+
         success: false,
+
         result
+
       };
 
     }
 
+
     console.log(
-      "✅ Push notification result:",
+      "Push notification result:",
       result
     );
 
+
     return {
+
       success: true,
+
       result
+
     };
 
   }
   catch(error){
 
     console.error(
-      "❌ Notification request failed:",
+      "Notification request failed:",
       error
     );
 
+
     return {
+
       success: false,
+
       error
+
     };
 
   }
 
 }
+
+
 /* =====================================================
    UPDATES
 ===================================================== */
 
 async function addUpdate(){
 
-  const {
-    error
-  } = await client
-    .from("updates")
-    .insert([{
-
-      type:
-        val("update_type"),
-
-      message:
-        val("update_message"),
-
-      created_at:
-        new Date().toISOString()
-
-    }]);
+  const button =
+    document.getElementById(
+      "publishUpdateButton"
+    );
 
 
-  if(error){
+  const type =
+    val("update_type");
 
-    alert(
-      `Could not post update: ${error.message}`
+
+  const title =
+    val("update_title");
+
+
+  const message =
+    val("update_message");
+
+
+  /* -----------------------------------------------------
+     VALIDATION
+  ----------------------------------------------------- */
+
+  if(!title){
+
+    showUpdateStatus(
+      "Please enter an update title.",
+      "error"
     );
 
     return;
+
+  }
+
+
+  if(!message){
+
+    showUpdateStatus(
+      "Please enter the update message.",
+      "error"
+    );
+
+    return;
+
+  }
+
+
+  /* -----------------------------------------------------
+     DISABLE BUTTON
+  ----------------------------------------------------- */
+
+  if(button){
+
+    button.disabled = true;
+
+    button.textContent =
+      "Publishing...";
+
+  }
+
+
+  showUpdateStatus(
+    "Publishing update...",
+    "info"
+  );
+
+
+  /* -----------------------------------------------------
+     INSERT
+  ----------------------------------------------------- */
+
+  const {
+    data,
+    error
+  } = await client
+
+    .from("updates")
+
+    .insert([{
+
+      title,
+
+      type,
+
+      message,
+
+      created_at:
+        new Date().toISOString(),
+
+      updated_at:
+        new Date().toISOString()
+
+    }])
+
+    .select()
+    .single();
+
+
+  /* -----------------------------------------------------
+     DATABASE ERROR
+  ----------------------------------------------------- */
+
+  if(error){
+
+    console.error(
+      "Update publication failed:",
+      error
+    );
+
+
+    showUpdateStatus(
+      `Update was not published: ${error.message}`,
+      "error"
+    );
+
+
+    if(button){
+
+      button.disabled = false;
+
+      button.textContent =
+        "Publish Update";
+
+    }
+
+    return;
+
+  }
+
+
+  console.log(
+    "Update published:",
+    data
+  );
+
+
+  showUpdateStatus(
+    "Update published successfully.",
+    "success"
+  );
+
+
+  /* -----------------------------------------------------
+     CLEAR FORM
+  ----------------------------------------------------- */
+
+  document.getElementById(
+    "update_title"
+  ).value = "";
+
+
+  document.getElementById(
+    "update_message"
+  ).value = "";
+
+
+  document.getElementById(
+    "update_type"
+  ).value = "alert";
+
+
+  /* -----------------------------------------------------
+     RESTORE BUTTON
+  ----------------------------------------------------- */
+
+  if(button){
+
+    button.disabled = false;
+
+    button.textContent =
+      "Publish Update";
+
   }
 
 
@@ -874,16 +1678,42 @@ async function addUpdate(){
 }
 
 
+/* =====================================================
+   LOAD UPDATES
+===================================================== */
+
 async function loadUpdates(){
+
+  const list =
+    document.getElementById(
+      "updateList"
+    );
+
+
+  if(!list){
+
+    return;
+
+  }
+
+
+  list.innerHTML =
+    `<div class="empty-state">
+      Loading updates...
+    </div>`;
+
 
   const {
     data,
     error
   } = await client
+
     .from("updates")
+
     .select("*")
+
     .order(
-      "id",
+      "created_at",
       {
         ascending: false
       }
@@ -897,43 +1727,125 @@ async function loadUpdates(){
       error
     );
 
+
+    list.innerHTML =
+      `<div class="status error">
+        Could not load updates: ${escapeHtml(error.message)}
+      </div>`;
+
+
     return;
+
   }
 
 
-  const list =
-    document.getElementById(
-      "updateList"
-    );
+  if(!data || data.length === 0){
 
+    list.innerHTML =
+      `<div class="empty-state">
+        No updates have been published yet.
+      </div>`;
 
-  if(!list) return;
+    return;
+
+  }
 
 
   list.innerHTML =
-    (data || [])
-      .map(u => `
+    data
+      .map(update => {
 
-        <div class="item">
+        const type =
+          escapeHtml(
+            update.type || "notice"
+          );
 
-          <b>
-            ${u.type || ""}
-          </b>
 
-          <br>
+        const title =
+          escapeHtml(
+            update.title ||
+            "Untitled update"
+          );
 
-          ${u.message || ""}
 
-        </div>
+        const message =
+          escapeHtml(
+            update.message || ""
+          );
 
-      `)
+
+        const date =
+          formatDate(
+            update.created_at
+          );
+
+
+        const badgeClass =
+          update.type === "alert"
+            ? "alert"
+            : update.type === "announcement"
+              ? "announcement"
+              : "notice";
+
+
+        return `
+
+          <div class="item">
+
+            <div>
+
+              <span
+                class="update-badge ${badgeClass}"
+              >
+                ${type}
+              </span>
+
+              <span class="item-meta">
+                ${escapeHtml(date)}
+              </span>
+
+            </div>
+
+
+            <div class="item-title">
+
+              ${title}
+
+            </div>
+
+
+            <div class="item-message">
+
+              ${message}
+
+            </div>
+
+
+            <br>
+
+
+            <button
+              class="small-btn delete-btn"
+              onclick="deleteRow(
+                'updates',
+                '${String(update.id).replaceAll("'", "\\'")}'
+              )"
+            >
+              Delete
+            </button>
+
+          </div>
+
+        `;
+
+      })
       .join("");
 
 }
 
 
 /* =====================================================
-   📰 NEWS
+   NEWS
 ===================================================== */
 
 async function addNews(){
@@ -963,10 +1875,6 @@ async function addNews(){
     val("news_author");
 
 
-  /* -----------------------------------------------------
-     BASIC VALIDATION
-  ----------------------------------------------------- */
-
   if(!title){
 
     showNewsStatus(
@@ -975,6 +1883,7 @@ async function addNews(){
     );
 
     return;
+
   }
 
 
@@ -986,12 +1895,9 @@ async function addNews(){
     );
 
     return;
+
   }
 
-
-  /* -----------------------------------------------------
-     DISABLE BUTTON
-  ----------------------------------------------------- */
 
   if(button){
 
@@ -1009,15 +1915,13 @@ async function addNews(){
   );
 
 
-  /* -----------------------------------------------------
-     INSERT NEWS
-  ----------------------------------------------------- */
-
   const {
     data,
     error
   } = await client
+
     .from("news")
+
     .insert([{
 
       title,
@@ -1034,20 +1938,19 @@ async function addNews(){
       author
 
     }])
+
     .select()
+
     .single();
 
-
-  /* -----------------------------------------------------
-     DATABASE ERROR
-  ----------------------------------------------------- */
 
   if(error){
 
     console.error(
-      "❌ News publication failed:",
+      "News publication failed:",
       error
     );
+
 
     showNewsStatus(
       `News was not published: ${error.message}`,
@@ -1065,27 +1968,8 @@ async function addNews(){
     }
 
     return;
+
   }
-
-
-  /* -----------------------------------------------------
-     ARTICLE SUCCESSFULLY SAVED
-  ----------------------------------------------------- */
-
-  console.log(
-    "✅ News article published:",
-    data
-  );
-
-
-  /*
-   * IMPORTANT:
-   *
-   * The article is already safely saved.
-   *
-   * If push notification fails,
-   * we DO NOT delete the article.
-   */
 
 
   showNewsStatus(
@@ -1094,19 +1978,11 @@ async function addNews(){
   );
 
 
-  /* -----------------------------------------------------
-     SEND PUSH
-  ----------------------------------------------------- */
-
   const notification =
     await sendNewsNotification(
       data
     );
 
-
-  /* -----------------------------------------------------
-     NOTIFICATION RESULT
-  ----------------------------------------------------- */
 
   if(
     notification &&
@@ -1116,8 +1992,9 @@ async function addNews(){
     const result =
       notification.result || {};
 
+
     showNewsStatus(
-      `News published successfully. 🔔 Notification sent to ${result.sent ?? 0} subscriber(s).`,
+      `News published successfully. Notification sent to ${result.sent ?? 0} subscriber(s).`,
       "success"
     );
 
@@ -1132,38 +2009,35 @@ async function addNews(){
   }
 
 
-  /* -----------------------------------------------------
-     CLEAR FORM
-  ----------------------------------------------------- */
-
   document.getElementById(
     "news_title"
   ).value = "";
+
 
   document.getElementById(
     "news_category"
   ).value = "";
 
+
   document.getElementById(
     "news_summary"
   ).value = "";
+
 
   document.getElementById(
     "news_content"
   ).value = "";
 
+
   document.getElementById(
     "news_image"
   ).value = "";
+
 
   document.getElementById(
     "news_author"
   ).value = "";
 
-
-  /* -----------------------------------------------------
-     RESTORE BUTTON
-  ----------------------------------------------------- */
 
   if(button){
 
@@ -1190,8 +2064,11 @@ async function loadNews(){
     data,
     error
   } = await client
+
     .from("news")
+
     .select("*")
+
     .order(
       "id",
       {
@@ -1207,10 +2084,12 @@ async function loadNews(){
       error
     );
 
+
     const list =
       document.getElementById(
         "newsList"
       );
+
 
     if(list){
 
@@ -1222,6 +2101,7 @@ async function loadNews(){
     }
 
     return;
+
   }
 
 
@@ -1234,19 +2114,31 @@ async function loadNews(){
   if(!list) return;
 
 
+  if(!data || data.length === 0){
+
+    list.innerHTML =
+      `<div class="empty-state">
+        No news articles have been published yet.
+      </div>`;
+
+    return;
+
+  }
+
+
   list.innerHTML =
-    (data || [])
+    data
       .map(n => `
 
         <div class="item">
 
-          <b>
-            ${n.title || ""}
-          </b>
+          <div class="item-title">
+            ${escapeHtml(n.title || "")}
+          </div>
 
-          <br>
-
-          ${n.summary || ""}
+          <div class="item-message">
+            ${escapeHtml(n.summary || "")}
+          </div>
 
         </div>
 
@@ -1254,44 +2146,68 @@ async function loadNews(){
       .join("");
 
 }
+
+
 /* =====================================================
-     JOBS
+   JOBS
 ===================================================== */
 
 async function addJob(){
 
   const jobData = {
 
-    title: val("job_title"),
+    title:
+      val("job_title"),
 
-    company: val("job_company"),
+    company:
+      val("job_company"),
 
-    location: val("job_location"),
+    location:
+      val("job_location"),
 
-    job_type: val("job_type"),
+    job_type:
+      val("job_type"),
 
-    description: val("job_description"),
+    description:
+      val("job_description"),
 
-    requirements: val("job_requirements"),
+    requirements:
+      val("job_requirements"),
 
-    application_email: val("job_email"),
+    application_email:
+      val("job_email"),
 
-    application_link: val("job_link"),
+    application_link:
+      val("job_link"),
 
-    contact_number: val("job_contact"),
+    contact_number:
+      val("job_contact"),
 
-    image_url: val("job_image"),
+    image_url:
+      val("job_image"),
 
-    closing_date: val("job_closing_date"),
+    closing_date:
+      val("job_closing_date"),
 
-    status: "active"
+    status:
+      "active"
+
   };
 
-  const { data, error } = await client
+
+  const {
+    data,
+    error
+  } = await client
+
     .from("jobs")
+
     .insert([jobData])
+
     .select()
+
     .single();
+
 
   if(error){
 
@@ -1300,53 +2216,82 @@ async function addJob(){
     );
 
     return;
+
   }
 
-  await sendJobNotification(data);
 
-  alert("Job posted successfully");
+  await sendJobNotification(
+    data
+  );
+
+
+  alert(
+    "Job posted successfully"
+  );
+
 
   loadJobs();
 
 }
-  async function sendJobNotification(job){
+
+
+async function sendJobNotification(job){
 
   try{
 
     const jobUrl =
       `https://myjwaneng.co.bw/jobs.html`;
 
-    const response = await fetch(
-      PUSH_FUNCTION_URL,
-      {
-        method:"POST",
 
-        headers:{
-          "Content-Type":"application/json",
-          "apikey":supabaseKey,
-          "Authorization":`Bearer ${supabaseKey}`
-        },
+    const response =
+      await fetch(
+        PUSH_FUNCTION_URL,
+        {
 
-        body: JSON.stringify({
+          method:
+            "POST",
 
-          town:"Jwaneng",
+          headers: {
 
-          category:"jobs",
+            "Content-Type":
+              "application/json",
 
-          title:"New Job Opportunity",
+            "apikey":
+              supabaseKey,
 
-          message:
-            `${job.title} - ${job.company}`,
+            "Authorization":
+              `Bearer ${supabaseKey}`
 
-          url: jobUrl
+          },
 
-        })
-      }
-    );
+          body:
+            JSON.stringify({
+
+              town:
+                "Jwaneng",
+
+              category:
+                "jobs",
+
+              title:
+                "New Job Opportunity",
+
+              message:
+                `${job.title} - ${job.company}`,
+
+              url:
+                jobUrl
+
+            })
+
+        }
+      );
+
 
     return response.ok;
 
-  }catch(error){
+  }
+  catch(error){
 
     console.error(
       "Job notification failed",
@@ -1356,19 +2301,32 @@ async function addJob(){
     return false;
 
   }
+
 }
+
+
 /* =====================================================
    LOAD JOBS
 ===================================================== */
 
 async function loadJobs(){
 
-  const { data, error } = await client
+  const {
+    data,
+    error
+  } = await client
+
     .from("jobs")
+
     .select("*")
-    .order("created_at", {
-      ascending: false
-    });
+
+    .order(
+      "created_at",
+      {
+        ascending: false
+      }
+    );
+
 
   if(error){
 
@@ -1378,12 +2336,18 @@ async function loadJobs(){
     );
 
     return;
+
   }
 
+
   const list =
-    document.getElementById("jobList");
+    document.getElementById(
+      "jobList"
+    );
+
 
   if(!list) return;
+
 
   list.innerHTML =
     (data || [])
@@ -1391,30 +2355,37 @@ async function loadJobs(){
 
         <div class="item">
 
-          <b>${job.title || ""}</b>
+          <div class="item-title">
+            ${escapeHtml(job.title || "")}
+          </div>
+
+          <div class="item-message">
+
+            ${escapeHtml(job.company || "")}
+
+            <br>
+
+            ${escapeHtml(job.location || "")}
+
+            <br>
+
+            ${escapeHtml(job.job_type || "Not specified")}
+
+            <br>
+
+            Closing:
+            ${escapeHtml(job.closing_date || "N/A")}
+
+          </div>
 
           <br>
-
-          ${job.company || ""}
-
-          <br>
-
-          📍 ${job.location || ""}
-
-          <br>
-
-          💼 ${job.job_type || "Not specified"}
-
-          <br>
-
-          📅 Closing:
-          ${job.closing_date || "N/A"}
-
-          <br><br>
 
           <button
-            class="small-btn"
-            onclick="deleteRow('jobs', ${job.id})"
+            class="small-btn delete-btn"
+            onclick="deleteRow(
+              'jobs',
+              '${String(job.id).replaceAll("'", "\\'")}'
+            )"
           >
             Delete
           </button>
@@ -1425,6 +2396,8 @@ async function loadJobs(){
       .join("");
 
 }
+
+
 /* =====================================================
    BUSINESSES
 ===================================================== */
@@ -1434,7 +2407,9 @@ async function addBusiness(){
   const {
     error
   } = await client
+
     .from("businesses")
+
     .insert([{
 
       name:
@@ -1477,6 +2452,7 @@ async function addBusiness(){
     );
 
     return;
+
   }
 
 
@@ -1485,14 +2461,21 @@ async function addBusiness(){
 }
 
 
+/* =====================================================
+   LOAD BUSINESSES
+===================================================== */
+
 async function loadBusinesses(){
 
   const {
     data,
     error
   } = await client
+
     .from("businesses")
+
     .select("*")
+
     .order(
       "id",
       {
@@ -1509,6 +2492,7 @@ async function loadBusinesses(){
     );
 
     return;
+
   }
 
 
@@ -1527,27 +2511,31 @@ async function loadBusinesses(){
 
         <div class="item">
 
-          <b>
-            ${b.name || ""}
-          </b>
+          <div class="item-title">
 
-          -
-          ${b.category || ""}
+            ${escapeHtml(b.name || "")}
 
-          <br>
+          </div>
 
-          📞
-          ${b.phone || ""}
+          <div class="item-message">
 
-          <br>
+            ${escapeHtml(b.category || "")}
 
-          🕒
-          ${b.open_days || ""}
+            <br>
 
-          ${b.open_time || ""}
+            ${escapeHtml(b.phone || "")}
 
-          -
-          ${b.close_time || ""}
+            <br>
+
+            ${escapeHtml(b.open_days || "")}
+
+            ${escapeHtml(b.open_time || "")}
+
+            -
+
+            ${escapeHtml(b.close_time || "")}
+
+          </div>
 
         </div>
 
@@ -1567,12 +2555,16 @@ async function loadMarketplace(){
     data,
     error
   } = await client
+
     .from("marketplace_items")
+
     .select("*")
+
     .eq(
       "status",
       "pending"
     )
+
     .order(
       "created_at",
       {
@@ -1589,6 +2581,7 @@ async function loadMarketplace(){
     );
 
     return;
+
   }
 
 
@@ -1610,7 +2603,7 @@ async function loadMarketplace(){
             .map(img => `
 
               <img
-                src="${img}"
+                src="${escapeHtml(img)}"
                 style="
                   width:60px;
                   height:60px;
@@ -1629,7 +2622,7 @@ async function loadMarketplace(){
             ? `
 
               <video
-                src="${item.video}"
+                src="${escapeHtml(item.video)}"
                 width="120"
                 controls
               ></video>
@@ -1642,24 +2635,24 @@ async function loadMarketplace(){
 
           <div class="item">
 
-            <b>
-              ${item.title || ""}
-            </b>
+            <div class="item-title">
+              ${escapeHtml(item.title || "")}
+            </div>
 
-            <br>
+            <div class="item-message">
 
-            💰
-            P${item.price || 0}
+              P${escapeHtml(item.price || 0)}
 
-            <br>
+              <br>
 
-            📍
-            ${item.area || ""}
+              ${escapeHtml(item.area || "")}
 
-            <br>
+              <br>
 
-            📦
-            ${item.category || ""}
+              ${escapeHtml(item.category || "")}
+
+            </div>
+
 
             <div
               style="
@@ -1674,18 +2667,23 @@ async function loadMarketplace(){
 
             </div>
 
+
             ${video}
+
 
             <br><br>
 
+
             <button
-              onclick="approveItem('${item.id}')"
+              onclick="approveItem('${String(item.id).replaceAll("'", "\\'")}')"
             >
               Approve
             </button>
 
+
             <button
-              onclick="rejectItem('${item.id}')"
+              class="delete-btn"
+              onclick="rejectItem('${String(item.id).replaceAll("'", "\\'")}')"
             >
               Reject
             </button>
@@ -1700,15 +2698,22 @@ async function loadMarketplace(){
 }
 
 
+/* =====================================================
+   APPROVE MARKETPLACE
+===================================================== */
+
 async function approveItem(id){
 
   const {
     error
   } = await client
+
     .from("marketplace_items")
+
     .update({
       status: "active"
     })
+
     .eq(
       "id",
       id
@@ -1722,6 +2727,7 @@ async function approveItem(id){
     );
 
     return;
+
   }
 
 
@@ -1730,13 +2736,33 @@ async function approveItem(id){
 }
 
 
+/* =====================================================
+   REJECT MARKETPLACE
+===================================================== */
+
 async function rejectItem(id){
+
+  const confirmed =
+    confirm(
+      "Reject this marketplace item?"
+    );
+
+
+  if(!confirmed){
+
+    return;
+
+  }
+
 
   const {
     error
   } = await client
+
     .from("marketplace_items")
+
     .delete()
+
     .eq(
       "id",
       id
@@ -1750,6 +2776,7 @@ async function rejectItem(id){
     );
 
     return;
+
   }
 
 
@@ -1773,8 +2800,11 @@ async function uploadImage(file){
   const {
     error
   } = await client
+
     .storage
+
     .from("marketplace-media")
+
     .upload(
       "images/" + fileName,
       file
@@ -1789,15 +2819,22 @@ async function uploadImage(file){
     );
 
     return null;
+
   }
 
 
-  return client.storage
+  return client
+
+    .storage
+
     .from("marketplace-media")
+
     .getPublicUrl(
       "images/" + fileName
     )
+
     .data
+
     .publicUrl;
 
 }
@@ -1814,8 +2851,11 @@ async function uploadVideo(file){
   const {
     error
   } = await client
+
     .storage
+
     .from("marketplace-media")
+
     .upload(
       "videos/" + fileName,
       file
@@ -1830,19 +2870,30 @@ async function uploadVideo(file){
     );
 
     return null;
+
   }
 
 
-  return client.storage
+  return client
+
+    .storage
+
     .from("marketplace-media")
+
     .getPublicUrl(
       "videos/" + fileName
     )
+
     .data
+
     .publicUrl;
 
 }
 
+
+/* =====================================================
+   ADD MARKETPLACE
+===================================================== */
 
 async function addMarketplace(){
 
@@ -1850,6 +2901,7 @@ async function addMarketplace(){
     document.getElementById(
       "mp_images"
     ).files;
+
 
   const videoFile =
     document.getElementById(
@@ -1860,8 +2912,6 @@ async function addMarketplace(){
   const imageUrls = [];
 
 
-  /* UPLOAD IMAGES */
-
   for(
     const file of imagesFiles
   ){
@@ -1869,16 +2919,18 @@ async function addMarketplace(){
     const url =
       await uploadImage(file);
 
+
     if(url){
+
       imageUrls.push(url);
+
     }
 
   }
 
 
-  /* UPLOAD VIDEO */
-
   let videoUrl = "";
+
 
   if(videoFile){
 
@@ -1890,12 +2942,12 @@ async function addMarketplace(){
   }
 
 
-  /* SAVE */
-
   const {
     error
   } = await client
+
     .from("marketplace_items")
+
     .insert([{
 
       title:
@@ -1935,6 +2987,7 @@ async function addMarketplace(){
     );
 
     return;
+
   }
 
 
@@ -1970,3 +3023,4 @@ window.onload = () => {
 
 </body>
 </html>
+```
