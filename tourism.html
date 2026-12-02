@@ -1,172 +1,544 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jwana Game Park - My Jwaneng</title>
+<meta name="theme-color" content="#001f3f">
+
+<title>Jwana Game Park | My Jwaneng</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-body{
-    margin:0;
-    font-family:Poppins, sans-serif;
-    background:#f4f6f9;
-    color:#333;
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Poppins, sans-serif;
+    background: #f4f6f9;
+    color: #263445;
+}
+
+/* NAVIGATION */
+.navbar {
+    height: 65px;
+    background: #001f3f;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+
+.menu-btn {
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+.nav-brand {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: .2px;
+}
+
+.nav-brand span {
+    color: #65b5ff;
+}
+
+.nav-subtitle {
+    margin-left: auto;
+    font-size: 11px;
+    opacity: .8;
+}
+
+/* SIDEBAR */
+.drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.48);
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: .25s;
+}
+
+.drawer-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 320px;
+    max-width: 85%;
+    height: 100%;
+    background: white;
+    z-index: 201;
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+    overflow-y: auto;
+    box-shadow: 5px 0 20px rgba(0,0,0,.15);
+}
+
+.drawer.open {
+    transform: translateX(0);
+}
+
+.drawer-header {
+    background: #001f3f;
+    color: white;
+    padding: 25px 20px;
+    position: relative;
+}
+
+.drawer-logo {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.drawer-logo span {
+    color: #65b5ff;
+}
+
+.drawer-subtitle {
+    font-size: 11px;
+    opacity: .8;
+    margin-top: 4px;
+}
+
+.drawer-close {
+    position: absolute;
+    right: 17px;
+    top: 17px;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.drawer-section {
+    padding: 15px 12px 5px;
+}
+
+.drawer-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #8291a3;
+    letter-spacing: 1.3px;
+    padding: 0 12px 8px;
+}
+
+.drawer-link {
+    display: block;
+    text-decoration: none;
+    color: #34465a;
+    padding: 11px 13px;
+    margin-bottom: 3px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.drawer-link:hover,
+.drawer-link.active {
+    background: #eaf3fc;
+    color: #0056a6;
+}
+
+.drawer-link.active {
+    border-left: 3px solid #0878d1;
+}
+
+.drawer-footer {
+    padding: 18px 22px;
+    margin-top: 10px;
+    border-top: 1px solid #e7ebef;
+    color: #7c8998;
+    font-size: 11px;
 }
 
 /* HERO */
-.hero{
-    background:linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
-    url('https://images.unsplash.com/photo-1546182990-dffeafbe841d') center/cover;
-    height:260px;
-    color:white;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    padding:20px;
+.hero {
+    background:
+        linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+        url('https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1600&q=85')
+        center/cover;
+    min-height: 280px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px 18px;
 }
 
-.hero h1{
-    font-size:28px;
-    margin:0;
+.hero h1 {
+    font-size: 30px;
+    margin: 0;
+    font-weight: 700;
 }
 
-.hero p{
-    font-size:14px;
-    margin-top:8px;
-    opacity:0.9;
+.hero p {
+    font-size: 14px;
+    margin-top: 9px;
+    opacity: .95;
+    max-width: 550px;
 }
 
 /* CONTENT */
-.container{
-    padding:15px;
+.container {
+    max-width: 1000px;
+    padding: 22px 16px 40px;
+    margin: auto;
 }
 
-.card{
-    background:white;
-    border-radius:12px;
-    padding:15px;
-    margin-bottom:15px;
-    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+.breadcrumb {
+    font-size: 12px;
+    color: #718096;
+    margin-bottom: 16px;
 }
 
-h2{
-    font-size:18px;
-    color:#001f3f;
-    margin-bottom:10px;
+.breadcrumb a {
+    color: #0068b7;
+    text-decoration: none;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 17px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.055);
+}
+
+h2 {
+    font-size: 18px;
+    color: #001f3f;
+    margin: 0 0 12px;
+}
+
+.card p {
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+    color: #536273;
 }
 
 /* INFO GRID */
-.info-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:10px;
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
 }
 
-.info-box{
-    background:#f0f4f8;
-    padding:10px;
-    border-radius:10px;
-    font-size:13px;
+.info-box {
+    background: #f0f4f8;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 13px;
+    color: #34465a;
+    line-height: 1.6;
+}
+
+.visitor-info {
+    display: grid;
+    gap: 9px;
 }
 
 /* BUTTONS */
-.btn{
-    display:inline-block;
-    margin-top:10px;
-    padding:10px 12px;
-    background:#001f3f;
-    color:white;
-    text-decoration:none;
-    border-radius:8px;
-    font-size:13px;
-    text-align:center;
+.btn {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 11px 16px;
+    background: #001f3f;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    transition: .2s;
 }
 
-/* WARNING */
-.note{
-    background:#fff3cd;
-    padding:10px;
-    border-radius:10px;
-    font-size:12px;
-    color:#7a5d00;
-    border:1px solid #ffe08a;
+.btn:hover {
+    background: #07558e;
+}
+
+/* NOTICE */
+.note {
+    background: #fff7df;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    color: #765a12;
+    border: 1px solid #f3dfa0;
+    line-height: 1.7;
+}
+
+/* EXPERIENCE LIST */
+.experience-list {
+    padding-left: 19px;
+    margin: 0;
+    color: #536273;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: #001f3f;
+    color: white;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.footer span {
+    color: #75bdff;
+}
+
+@media (max-width: 600px) {
+    .nav-subtitle {
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: 245px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .container {
+        padding: 16px 12px 30px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 360px) {
+    .nav-subtitle {
+        display: none;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="hero">
-    <h1>Jwana Game Park</h1>
-    <p>Jwaneng’s premier wildlife conservation and nature experience</p>
-</div>
+<!-- TOP NAVIGATION -->
+<nav class="navbar">
+    <button class="menu-btn" id="menuBtn"
+        aria-label="Open navigation menu"
+        aria-expanded="false">☰</button>
 
-<div class="container">
+    <div class="nav-brand">My<span>Jwaneng</span></div>
+    <div class="nav-subtitle">A Smart Community Platform</div>
+</nav>
 
-    <!-- OVERVIEW -->
-    <div class="card">
-        <h2>Overview</h2>
-        <p>
-            Jwana Game Park is a protected wildlife area located in Jwaneng, known for conservation,
-            educational tours, and natural Botswana wildlife experiences.
-        </p>
+<!-- SIDEBAR OVERLAY -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+<!-- SIDEBAR -->
+<aside class="drawer" id="drawer">
+
+    <div class="drawer-header">
+        <div class="drawer-logo">My<span>Jwaneng</span></div>
+        <div class="drawer-subtitle">A Smart Community Platform</div>
+
+        <button class="drawer-close" id="drawerClose"
+            aria-label="Close navigation menu">×</button>
     </div>
 
-    <!-- WHAT YOU CAN SEE -->
-    <div class="card">
-        <h2>Wildlife Experience</h2>
-        <div class="info-grid">
+    <div class="drawer-section">
+        <div class="drawer-label">TOWN</div>
+        <a class="drawer-link" href="index.html">🏠 Home</a>
+        <a class="drawer-link" href="townnews.html">📰 Town News</a>
+        <a class="drawer-link" href="publicnoticeboard.html">📢 Public Notices</a>
+        <a class="drawer-link" href="events.html">📅 Events</a>
+    </div>
 
+    <div class="drawer-section">
+        <div class="drawer-label">OPPORTUNITIES</div>
+        <a class="drawer-link" href="jobs.html">💼 Jobs & Opportunities</a>
+        <a class="drawer-link" href="marketplace.html">🛍️ Marketplace</a>
+        <a class="drawer-link" href="businesses.html">🏪 Local Businesses</a>
+    </div>
+
+    <div class="drawer-section">
+        <div class="drawer-label">COMMUNITY</div>
+        <a class="drawer-link" href="townconnect.html">🤝 TownConnect</a>
+        <a class="drawer-link active" href="tourism.html" aria-current="page">🌿 Tourism</a>
+        <a class="drawer-link" href="safety.html">🚨 Safety & Emergency</a>
+        <a class="drawer-link" href="galaxyfc.html">⚽ Jwaneng Galaxy FC</a>
+    </div>
+
+    <div class="drawer-footer">
+        My Jwaneng<br>
+        Built by A-eye Group
+    </div>
+
+</aside>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Jwana Game Park</h1>
+    <p>Discover wildlife, conservation and nature in Jwaneng, Botswana</p>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+    <div class="breadcrumb">
+        <a href="index.html">Home</a> / Tourism / Jwana Game Park
+    </div>
+
+    <!-- OVERVIEW -->
+    <section class="card">
+        <h2>About Jwana Game Park</h2>
+        <p>
+            Jwana Game Park is a wildlife and conservation attraction associated
+            with Jwaneng. It offers an opportunity to learn about wildlife,
+            conservation and Botswana's natural environment.
+        </p>
+    </section>
+
+    <!-- WILDLIFE -->
+    <section class="card">
+        <h2>Wildlife Experience</h2>
+
+        <div class="info-grid">
             <div class="info-box">🦓 Zebras</div>
             <div class="info-box">🦒 Giraffes</div>
             <div class="info-box">🦌 Antelopes</div>
             <div class="info-box">🐦 Birdlife</div>
             <div class="info-box">🦏 Rhinos</div>
-    
-
         </div>
-    </div>
 
-    <!-- VISITING INFO -->
-    <div class="card">
+        <p style="margin-top:12px;font-size:11px;">
+            Wildlife sightings depend on the animals present and the conditions
+            during a visit. The species listed are indicative, not guaranteed.
+        </p>
+    </section>
+
+    <!-- VISITOR INFORMATION -->
+    <section class="card">
         <h2>Visitor Information</h2>
 
-        <div class="info-box">📍 Location: Jwaneng, Botswana</div>
-        <div class="info-box">🕒 Access: Controlled / Scheduled Visits</div>
-        <div class="info-box">🎟️ Entry: By arrangement or guided tour</div>
-
-        <div class="note" style="margin-top:10px;">
-            Note: Access may require prior booking or approval depending on conservation rules.
+        <div class="visitor-info">
+            <div class="info-box">📍 <strong>Location:</strong> Jwaneng, Botswana</div>
+            <div class="info-box">🕒 <strong>Access:</strong> Subject to park arrangements</div>
+            <div class="info-box">🎟️ <strong>Entry:</strong> Confirm availability and requirements before visiting</div>
         </div>
 
-        <a class="btn" href="https://wa.me/26771485362">
-            📲 Request Visit via WhatsApp
+        <div class="note" style="margin-top:13px;">
+            <strong>Visitor notice:</strong> Access may require prior booking,
+            permission or an approved guided visit. Please confirm the current
+            arrangements before making travel plans.
+        </div>
+
+        <a class="btn"
+           href="https://wa.me/26771485362"
+           target="_blank"
+           rel="noopener noreferrer">
+            📲 Enquire via WhatsApp
         </a>
-    </div>
+
+        <p style="font-size:11px;margin-top:8px;">
+            Please confirm that this WhatsApp contact is authorised to handle
+            visitor enquiries before publishing it as an official park contact.
+        </p>
+    </section>
 
     <!-- EXPERIENCE -->
-    <div class="card">
-        <h2>What to Expect</h2>
+    <section class="card">
+        <h2>What Visitors May Experience</h2>
+
+        <ul class="experience-list">
+            <li>Wildlife viewing, subject to access arrangements</li>
+            <li>Learning about wildlife conservation</li>
+            <li>Nature and wildlife photography opportunities</li>
+            <li>Discovering the natural environment around Jwaneng</li>
+        </ul>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="card">
+        <h2>Explore Jwaneng</h2>
         <p>
-            - Guided wildlife viewing<br>
-            - Educational conservation tours<br>
-            - Photography opportunities<br>
-            - Peaceful natural environment inside Jwaneng
+            My Jwaneng brings together information about local attractions,
+            community activities, businesses and opportunities.
         </p>
-    </div>
 
-    <!-- CTA -->
-    <div class="card">
-        <h2>Plan Your Visit</h2>
-        <p>Get updates, tour arrangements, and visitor info through My Jwaneng.</p>
-        <a class="btn" href="https://www.myjwaneng.co.bw">Visit My Jwaneng</a>
-    </div>
+        <a class="btn" href="index.html">Explore My Jwaneng</a>
+    </section>
 
-</div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    My Jwaneng<br>
+    A Smart Community Platform<br>
+    <span>Built by A-eye Group</span>
+</footer>
+
+<script>
+const drawer = document.getElementById("drawer");
+const overlay = document.getElementById("drawerOverlay");
+const menuBtn = document.getElementById("menuBtn");
+const closeBtn = document.getElementById("drawerClose");
+
+function openDrawer() {
+    drawer.classList.add("open");
+    overlay.classList.add("show");
+    menuBtn.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+}
+
+function closeDrawer() {
+    drawer.classList.remove("open");
+    overlay.classList.remove("show");
+    menuBtn.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+}
+
+menuBtn.addEventListener("click", openDrawer);
+closeBtn.addEventListener("click", closeDrawer);
+overlay.addEventListener("click", closeDrawer);
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeDrawer();
+    }
+});
+
+drawer.querySelectorAll(".drawer-link").forEach(link => {
+    link.addEventListener("click", closeDrawer);
+});
+</script>
 
 </body>
 </html>
